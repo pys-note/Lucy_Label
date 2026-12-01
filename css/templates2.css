@@ -9,8 +9,10 @@
 .t-lucid{--tw:800;--g3:oklch(from var(--main) calc(l + .1) c calc(h - 70));
   --grad:linear-gradient(120deg,var(--accent),var(--main) 52%,var(--g3));
   background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--accent) 11%,var(--paper)),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--g3) 16%,var(--paper)),transparent 60%),var(--paper)}
-.t-lucid .d1{inset:calc(var(--u)*.045);border-radius:calc(var(--u)*.09);padding:max(.3mm,calc(var(--u)*.014));background:var(--grad);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.t-lucid{--lbw:max(.3mm,calc(var(--u)*.014));--lbg:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--accent) 11%,var(--paper)),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--g3) 16%,var(--paper)),transparent 60%),var(--paper)}
+/* 그라데이션 테두리: 마스크 합성 대신 '채운 판 + 안쪽 덮개' 방식 (PDF·인쇄에서도 그대로 나오도록) */
+.t-lucid .d1{inset:calc(var(--u)*.045);border-radius:calc(var(--u)*.09);background:var(--grad)}
+.t-lucid .d1::after{content:'';position:absolute;inset:var(--lbw);border-radius:calc(var(--u)*.09 - var(--lbw));background:var(--lbg)}
 .t-lucid .d2{--gs:calc(var(--u)*.15);left:calc(var(--u)*.11);top:calc(var(--u)*.12);width:var(--gs);height:var(--gs);border-radius:0 50% 50% 50%;transform:rotate(45deg);
   background:conic-gradient(from 200deg at 55% 55%,rgba(255,255,255,.5) 0 70deg,rgba(255,255,255,0) 70deg 140deg,rgba(255,255,255,.25) 140deg 220deg,rgba(60,20,120,.14) 220deg 300deg,rgba(255,255,255,0) 300deg),linear-gradient(135deg,var(--accent),var(--main) 55%,var(--g3));
   box-shadow:inset 0 0 0 max(.2mm,calc(var(--u)*.008)) rgba(255,255,255,.85),0 calc(var(--u)*.012) calc(var(--u)*.03) color-mix(in srgb,var(--main) 40%,transparent)}

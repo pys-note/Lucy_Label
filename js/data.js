@@ -3,7 +3,7 @@ window.FLS = window.FLS || {};
 (function (F) {
   'use strict';
 
-  F.VERSION = '1.3.0';
+  F.VERSION = '1.4.0';
   F.APP_NAME = '루시라벨';
 
   /* 라벨 내용 항목 */
@@ -19,8 +19,8 @@ window.FLS = window.FLS || {};
   ];
   F.DEFAULT_CAPTIONS = { cat: '분류', title: '제목', sub: '부제', year: '기간', dept: '부서', no: '번호', note: '보존', company: '회사' };
 
-  /* 구역 슬롯 (한 세트 = 최대 3구역) */
-  F.KINDS = ['front', 'spine', 'tab'];
+  /* 구역 슬롯 (한 세트 = 최대 4구역) */
+  F.KINDS = ['front', 'spine', 'tab', 'tab2'];
 
   const ALL = { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 1, company: 1 };
   const SPINE = { cat: 1, title: 1, sub: 0, year: 1, dept: 1, no: 1, note: 0, company: 0 };
@@ -30,30 +30,43 @@ window.FLS = window.FLS || {};
   /* 용품 프로필 — 치수는 시작값. 실제 제품을 자로 재서 수정하세요. */
   F.PROFILES = [
     {
-      id: 'hard', name: '하드종이 파일철', icon: 'binder',
+      id: 'hard', name: '하드종이 파일철', short: '하드 파일철', icon: 'binder',
       desc: '앞표지 제목란 · 등(측면) · 보조 인덱스',
       sections: {
         front: sec('앞표지 제목', true, 160, 60, ALL),
         spine: sec('등(측면) 라벨', true, 25, 190, SPINE),
-        tab:   sec('보조 인덱스', true, 70, 22, SMALL)
+        tab:   sec('보조 인덱스', true, 70, 22, SMALL),
+        tab2:  sec('보조 인덱스 2', false, 61, 22, SMALL)
       }
     },
     {
-      id: 'clear', name: '클리어화일 (A4 일반)', icon: 'clear',
+      id: 'paper', name: '종이 파일철', short: '종이 파일철', icon: 'paper',
+      desc: '앞표지 제목 · 등(측면) · 보조 인덱스 2종',
+      sections: {
+        front: sec('앞표지 제목', true, 120, 35, ALL),
+        spine: sec('등(측면) 라벨', true, 16, 245, SPINE),
+        tab:   sec('보조 인덱스', true, 82, 27, SMALL),
+        tab2:  sec('보조 인덱스 2', true, 61, 22, SMALL)
+      }
+    },
+    {
+      id: 'clear', name: '클리어화일 (A4 일반)', short: '클리어화일', icon: 'clear',
       desc: '앞표지 라벨 · 등 삽입지 · 인덱스',
       sections: {
         front: sec('앞표지 라벨', true, 120, 50, ALL),
         spine: sec('등 삽입지', true, 16, 200, SPINE),
-        tab:   sec('인덱스 라벨', true, 60, 20, SMALL)
+        tab:   sec('인덱스 라벨', true, 60, 20, SMALL),
+        tab2:  sec('인덱스 라벨 2', false, 45, 15, SMALL)
       }
     },
     {
-      id: 'lholder', name: 'L홀더 (A4)', icon: 'lholder',
+      id: 'lholder', name: 'L홀더 (A4)', short: 'L홀더', icon: 'lholder',
       desc: '상단 제목 띠 · 모서리 인덱스',
       sections: {
         front: sec('상단 제목 띠', true, 150, 26, { cat: 1, title: 1, sub: 1, year: 1, dept: 0, no: 1, note: 0, company: 0 }),
         spine: sec('모서리 인덱스', true, 60, 18, SMALL),
-        tab:   sec('보조 라벨', false, 45, 15, { cat: 0, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0, company: 0 })
+        tab:   sec('보조 라벨', false, 45, 15, { cat: 0, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0, company: 0 }),
+        tab2:  sec('보조 라벨 2', false, 40, 12, { cat: 0, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0, company: 0 })
       }
     }
   ];

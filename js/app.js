@@ -186,13 +186,14 @@
   const ICONS = {
     binder: '<svg viewBox="0 0 26 22"><rect x="5" y="2" width="16" height="18" rx="1.5"/><path d="M5 2v18M8 6h9M8 9h6"/><rect x="9.5" y="12" width="7" height="4" rx=".6"/></svg>',
     clear: '<svg viewBox="0 0 26 22"><rect x="6" y="2" width="15" height="18" rx="1.5"/><path d="M6 2h-1.5v18H6M9 6h9M9 9h9M9 12h6" /><path d="M4.5 4v14" stroke-dasharray="1.5 1.2"/></svg>',
+    paper: '<svg viewBox="0 0 26 22"><path d="M5 3h13l3 3v14H5z"/><path d="M8 3v17"/><circle cx="8" cy="8" r="1.2"/><circle cx="8" cy="15" r="1.2"/><rect x="11" y="7" width="7" height="3" rx=".6"/><path d="M11 13h6M11 16h4"/></svg>',
     lholder: '<svg viewBox="0 0 26 22"><path d="M6 2h14v18H6z"/><path d="M6 20 20 6" stroke-dasharray="2 1.5"/><rect x="8" y="3.5" width="10" height="3" rx=".6"/></svg>'
   };
   function renderProfiles() {
     const bar = $('#profileBar');
     bar.innerHTML = F.PROFILES.map(p => {
       const mod = P.profile === p.id && JSON.stringify(P.sections) !== JSON.stringify(p.sections);
-      return `<button class="prof${P.profile === p.id ? ' on' : ''}${mod ? ' custom-flag' : ''}" data-prof="${p.id}" title="${esc(p.desc)}">${ICONS[p.icon] || ''}<b>${esc(p.name.replace(/\s*\(.*\)/, ''))}</b></button>`;
+      return `<button class="prof${P.profile === p.id ? ' on' : ''}${mod ? ' custom-flag' : ''}" data-prof="${p.id}" title="${esc(p.desc)}">${ICONS[p.icon] || ''}<b>${esc(p.short || p.name)}</b></button>`;
     }).join('');
   }
   $('#profileBar').addEventListener('click', e => {
@@ -642,7 +643,7 @@
     secChanged(true); commit(); toast(`「${p.name}」 규격을 불러왔어요`);
   };
   $('#presetSave').onclick = () => {
-    modal(`<h4>내 규격 저장</h4><p>현재 「${esc(profileById(P.profile).name)}」의 3구역 크기·항목 설정을 저장해요.</p>
+    modal(`<h4>내 규격 저장</h4><p>현재 「${esc(profileById(P.profile).name)}」의 모든 구역 크기·항목 설정을 저장해요.</p>
       <input type="text" id="pName" style="width:100%" placeholder="예) 사무실 청색 파일철 3cm">
       <div class="modal-foot"><button class="btn sm ghost" data-close>취소</button><button class="btn sm primary" id="pOk">저장</button></div>`, close => {
       $('#pName').focus();
