@@ -1,4 +1,4 @@
-/* 파일철 라벨 스튜디오 — 라벨 렌더러 + 글자 맞춤 */
+/* 루시라벨 (Lucy Label) — 라벨 렌더러 + 글자 맞춤 */
 window.FLS = window.FLS || {};
 (function (F) {
   'use strict';

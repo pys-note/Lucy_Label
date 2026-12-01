@@ -1,0 +1,17 @@
+{
+  "name": "루시라벨 · Lucy Label",
+  "short_name": "루시라벨",
+  "description": "파일철·클리어화일·L홀더 제목 라벨을 만들어 A4에 최적 배치해 인쇄하는 루시 시리즈 웹앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5FB",
+  "theme_color": "#B99BFF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

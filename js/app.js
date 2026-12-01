@@ -1,4 +1,4 @@
-/* 파일철 라벨 스튜디오 — 앱 로직 (UTF-8) */
+/* 루시라벨 (Lucy Label) — 앱 로직 (UTF-8) */
 (function () {
   'use strict';
   const F = window.FLS;
@@ -15,7 +15,7 @@
   const profileById = id => F.PROFILES.find(p => p.id === id) || F.PROFILES[0];
   function blankSet(o) { return Object.assign({ id: uid(), cat: '', title: '', sub: '', year: '', dept: '', no: '', note: '', color: null }, o || {}); }
   function defaultProject() {
-    const t = F.TEMPLATES[0];
+    const t = F.TEMPLATES.find(x => x.id === 'lucid') || F.TEMPLATES[0];
     return {
       v: 1, profile: 'hard', profSecs: {},
       sets: F.SAMPLE_SETS.map(s => blankSet(s)),
@@ -48,7 +48,7 @@
   let P = normalize(lsGet(LS.proj, null));
   const firstRun = !lsGet(LS.ui, null);
   const UI = Object.assign({ tab: 'sets', zoom: 0.7 }, lsGet(LS.ui, {}));
-  UI.sel = new Set(); UI.active = null; UI.clip = null; UI.anchor = null;
+  UI.sel = new Set(); UI.active = null; UI.clip = null; UI.anchor = null; UI.tplCat = UI.tplCat || 'all';
 
   /* ================= 기록(실행취소) ================= */
   const H = { stack: [], idx: -1 };
@@ -175,7 +175,7 @@
     const n = P.sets.length;
     if (lay.error) { $('#info').innerHTML = '배치 불가'; $('#capHint').textContent = lay.error; $('#layoutStat').textContent = lay.error; return; }
     const pages = lay.pages.length;
-    $('#info').innerHTML = `<b>${esc(profileById(P.profile).name)}</b> · 세트 <b>${n}</b>개 · A4 <b>${pages}</b>장 · 장당 최대 <b>${lay.perPage}</b>세트`;
+    $('#info').innerHTML = `<span class="pill"><i class="spark"></i>${esc(profileById(P.profile).name)}</span>세트 <b>${n}</b>개 · A4 <b>${pages}</b>장 · 장당 최대 <b>${lay.perPage}</b>세트`;
     const rest = pages * lay.perPage - n;
     $('#capHint').textContent = `A4 한 장에 최대 ${lay.perPage}세트 들어가요.` + (n > lay.perPage && rest > 0 && P.layout.sameAll ? ` 마지막 장에 ${rest}칸 남아요.` : '');
     $('#layoutStat').innerHTML = `장당 최대 <b>${lay.perPage}</b>세트 · 총 <b>${pages}</b>장<br>재단선 ${lay.cuts}줄 기준 배치 · ${P.layout.sameAll ? '모든 장 동일 배치' : '마지막 장 별도 배치'}`;
@@ -472,9 +472,20 @@
 
   /* ================= 디자인 ================= */
   const SAMPLE = { cat: '회계', title: '지출결의서', sub: '상반기', year: '2026', dept: '경영지원팀', no: '01', note: '5년' };
+  function renderTplCats() {
+    const cnt = c => c === 'all' ? F.TEMPLATES.length : F.TEMPLATES.filter(t => t.cat === c).length;
+    $('#tplCats').innerHTML = F.TPL_CATS.map(([id, name]) => `<button data-cat="${id}" class="${UI.tplCat === id ? 'on' : ''}">${id === 'sig' ? '✦ ' : ''}${esc(name)}<i>${cnt(id)}</i></button>`).join('');
+  }
+  $('#tplCats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    UI.tplCat = b.dataset.cat; renderTemplates();
+    lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom, tplCat: UI.tplCat });
+  });
   function renderTemplates() {
+    renderTplCats();
     const g = $('#tplGrid');
-    g.innerHTML = F.TEMPLATES.map((t, i) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join('');
+    const list = F.TEMPLATES.map((t, i) => [t, i]).filter(([t]) => UI.tplCat === 'all' || t.cat === UI.tplCat);
+    g.innerHTML = list.map(([t, i]) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}${i >= 15 ? '<span class="tag">NEW</span>' : ''}</b><small>${esc(t.desc)}</small></button>`).join('');
     const wide = { w: 120, h: 50, orient: 'wide', fields: { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 0 } };
     const vert = { w: 20, h: 50, orient: 'vert', fields: { cat: 1, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0 } };
     $$('.tpl', g).forEach(b => {
@@ -487,8 +498,9 @@
     requestAnimationFrame(() => {
       $$('.tpl', g).forEach(b => {
         const box = $('.tp-in', b), prev = $('.tpl-prev', b);
-        const s = Math.min(prev.clientWidth / box.offsetWidth, prev.clientHeight / box.offsetHeight);
-        box.style.transform = `scale(${s})`;
+        if (!box.offsetWidth) return;
+        const sc = Math.min(prev.clientWidth / box.offsetWidth, prev.clientHeight / box.offsetHeight);
+        box.style.transform = `scale(${sc})`;
         $$('.lbl', box).forEach(F.fitLabel);
       });
     });
@@ -684,9 +696,9 @@
 
   /* ================= 파일 ================= */
   $('#projExport').onclick = () => {
-    const blob = new Blob([JSON.stringify(Object.assign({ app: 'file-label-studio', version: F.VERSION }, JSON.parse(snap())), null, 2)], { type: 'application/json;charset=utf-8' });
+    const blob = new Blob([JSON.stringify(Object.assign({ app: 'lucy-label', version: F.VERSION }, JSON.parse(snap())), null, 2)], { type: 'application/json;charset=utf-8' });
     const d = new Date(), ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `파일철라벨_${ymd}.json`; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `루시라벨_${ymd}.json`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   $('#projImport').onchange = async e => {
@@ -745,10 +757,14 @@
     const slot = e.target.closest('.slot[data-id]'); if (!slot) return;
     const el = $(`.set-item[data-id="${slot.dataset.id}"] [data-f=title]`); if (el) { el.focus(); el.select(); }
   });
-  function setZoom(z) { UI.zoom = Math.max(0.25, Math.min(2, Math.round(z * 100) / 100)); updateScaler(); lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom }); }
+  function setZoom(z) { UI.zoom = Math.max(0.25, Math.min(2, Math.round(z * 100) / 100)); updateScaler(); lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom, tplCat: UI.tplCat }); }
   $('#zoomIn').onclick = () => setZoom(UI.zoom + 0.1);
   $('#zoomOut').onclick = () => setZoom(UI.zoom - 0.1);
-  function zoomFit() { const st = $('#stage'); const pw = $('#pages').offsetWidth || 794; setZoom((st.clientWidth - 56) / pw); }
+  function zoomFit() {
+    const st = $('#stage'), pw = $('#pages').offsetWidth || 794, pg = $('#pages .page'), ph = pg ? pg.offsetHeight : 1123;
+    const narrow = window.innerWidth <= 860;
+    setZoom(narrow ? (st.clientWidth - 28) / pw : Math.min((st.clientWidth - 60) / pw, (st.clientHeight - 60) / ph));
+  }
   $('#zoomFit').onclick = zoomFit;
   $('#stage').addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZoom(UI.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); } }, { passive: false });
 
@@ -759,7 +775,7 @@
     $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
     $('.panes').scrollTop = 0;
     if (t === 'design') requestAnimationFrame(() => renderTemplates());
-    lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom });
+    lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom, tplCat: UI.tplCat });
   }
   $$('.tabs button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -803,7 +819,7 @@
   }
 
   /* ================= 시작 ================= */
-  $('#verInfo').textContent = `파일철 라벨 스튜디오 v${F.VERSION}`;
+  $('#verInfo').textContent = `${F.APP_NAME} v${F.VERSION} · Lucy Series`;
   renderPalettes();
   refreshAll();
   switchTab(UI.tab || 'sets');
@@ -816,5 +832,8 @@
   loadStoredFonts();
   window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { if (UI.tab === 'design') renderTemplates(); }, 200); });
   window.addEventListener('beforeprint', () => { $$('#pages .lbl').forEach(F.fitLabel); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => { }));
+  }
   window.FLS_APP = { get P() { return P; }, getLayout, renderPages };
 })();

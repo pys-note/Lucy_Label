@@ -1,9 +1,10 @@
-/* 파일철 라벨 스튜디오 — 기본 데이터 (UTF-8) */
+/* 루시라벨 (Lucy Label) — 기본 데이터 (UTF-8) */
 window.FLS = window.FLS || {};
 (function (F) {
   'use strict';
 
-  F.VERSION = '1.0.0';
+  F.VERSION = '1.1.0';
+  F.APP_NAME = '루시라벨';
 
   /* 라벨 내용 항목 */
   F.FIELDS = [
@@ -58,22 +59,43 @@ window.FLS = window.FLS || {};
 
   /* 템플릿 15종 */
   F.TEMPLATES = [
-    { id: 'classic',   name: '클래식 오피스',   desc: '네이비 띠 + 골드 라인', colors: { main: '#1f3a5f', accent: '#c9a227', paper: '#ffffff', ink: '#1d2430' } },
-    { id: 'minimal',   name: '미니멀 라인',     desc: '여백과 한 줄 포인트',   colors: { main: '#222222', accent: '#e4572e', paper: '#ffffff', ink: '#1a1a1a' } },
-    { id: 'block',     name: '볼드 블록',       desc: '꽉 찬 컬러 + 큰 번호',   colors: { main: '#34499a', accent: '#ffcf56', paper: '#ffffff', ink: '#1b1b1b' } },
-    { id: 'tab',       name: '인덱스 탭',       desc: '서류철 탭 실루엣',       colors: { main: '#2f9c8a', accent: '#f6c453', paper: '#ffffff', ink: '#1c3b36' } },
-    { id: 'ledger',    name: '장부 괘선',       desc: '괘선지 + 붉은 여백선',   colors: { main: '#3c5a80', accent: '#c0392b', paper: '#fbf7ea', ink: '#2b2a26' } },
-    { id: 'official',  name: '공문서 표',       desc: '항목명이 붙은 표 양식', colors: { main: '#1f3a5f', accent: '#8a6d3b', paper: '#ffffff', ink: '#1a1f2b' } },
-    { id: 'stripe',    name: '사선 스트라이프', desc: '경고 테이프 사선 띠',    colors: { main: '#1c1c1c', accent: '#f2c14e', paper: '#ffffff', ink: '#1c1c1c' } },
-    { id: 'split',     name: '투톤 분할',       desc: '컬러 패널 + 번호',       colors: { main: '#7a1f2b', accent: '#d9a441', paper: '#fffaf3', ink: '#2a1a1c' } },
-    { id: 'stamp',     name: '빈티지 도장',     desc: '점선 테두리 + 관인',     colors: { main: '#b23a2e', accent: '#3b3b3b', paper: '#f4ecdc', ink: '#2e2620' } },
-    { id: 'blueprint', name: '블루프린트',      desc: '도면 모눈 + 치수선',     colors: { main: '#123f6e', accent: '#8fd3ff', paper: '#f4f8fc', ink: '#0d2238' } },
-    { id: 'pastel',    name: '소프트 파스텔',   desc: '둥근 스티치 프레임',     colors: { main: '#e58aa5', accent: '#8fc9b9', paper: '#ffffff', ink: '#4a3540' } },
-    { id: 'kraft',     name: '아카이브 크라프트', desc: '크라프트지 + 바코드',  colors: { main: '#6b4f36', accent: '#b5402f', paper: '#dcc6a0', ink: '#3b2f25' } },
-    { id: 'frame',     name: '오너먼트 프레임', desc: '이중 테두리 + 모서리 장식', colors: { main: '#2e4a3e', accent: '#c8a96a', paper: '#fbf8f1', ink: '#1f2a24' } },
-    { id: 'gradient',  name: '그라데이션',      desc: '그라데이션 헤더 + 칩',   colors: { main: '#5b4bc4', accent: '#ff7eb3', paper: '#ffffff', ink: '#24203a' } },
-    { id: 'swiss',     name: '스위스 넘버',     desc: '거대 번호 + 굵은 괘선',  colors: { main: '#111111', accent: '#e63946', paper: '#ffffff', ink: '#111111' } }
+    { id: 'classic', cat: 'office',   name: '클래식 오피스',   desc: '네이비 띠 + 골드 라인', colors: { main: '#1f3a5f', accent: '#c9a227', paper: '#ffffff', ink: '#1d2430' } },
+    { id: 'minimal', cat: 'office',   name: '미니멀 라인',     desc: '여백과 한 줄 포인트',   colors: { main: '#222222', accent: '#e4572e', paper: '#ffffff', ink: '#1a1a1a' } },
+    { id: 'block', cat: 'modern',     name: '볼드 블록',       desc: '꽉 찬 컬러 + 큰 번호',   colors: { main: '#34499a', accent: '#ffcf56', paper: '#ffffff', ink: '#1b1b1b' } },
+    { id: 'tab', cat: 'office',       name: '인덱스 탭',       desc: '서류철 탭 실루엣',       colors: { main: '#2f9c8a', accent: '#f6c453', paper: '#ffffff', ink: '#1c3b36' } },
+    { id: 'ledger', cat: 'office',    name: '장부 괘선',       desc: '괘선지 + 붉은 여백선',   colors: { main: '#3c5a80', accent: '#c0392b', paper: '#fbf7ea', ink: '#2b2a26' } },
+    { id: 'official', cat: 'office',  name: '공문서 표',       desc: '항목명이 붙은 표 양식', colors: { main: '#1f3a5f', accent: '#8a6d3b', paper: '#ffffff', ink: '#1a1f2b' } },
+    { id: 'stripe', cat: 'modern',    name: '사선 스트라이프', desc: '경고 테이프 사선 띠',    colors: { main: '#1c1c1c', accent: '#f2c14e', paper: '#ffffff', ink: '#1c1c1c' } },
+    { id: 'split', cat: 'office',     name: '투톤 분할',       desc: '컬러 패널 + 번호',       colors: { main: '#7a1f2b', accent: '#d9a441', paper: '#fffaf3', ink: '#2a1a1c' } },
+    { id: 'stamp', cat: 'classic',     name: '빈티지 도장',     desc: '점선 테두리 + 관인',     colors: { main: '#b23a2e', accent: '#3b3b3b', paper: '#f4ecdc', ink: '#2e2620' } },
+    { id: 'blueprint', cat: 'modern', name: '블루프린트',      desc: '도면 모눈 + 치수선',     colors: { main: '#123f6e', accent: '#8fd3ff', paper: '#f4f8fc', ink: '#0d2238' } },
+    { id: 'pastel', cat: 'cute',    name: '소프트 파스텔',   desc: '둥근 스티치 프레임',     colors: { main: '#e58aa5', accent: '#8fc9b9', paper: '#ffffff', ink: '#4a3540' } },
+    { id: 'kraft', cat: 'classic',     name: '아카이브 크라프트', desc: '크라프트지 + 바코드',  colors: { main: '#6b4f36', accent: '#b5402f', paper: '#dcc6a0', ink: '#3b2f25' } },
+    { id: 'frame', cat: 'classic',     name: '오너먼트 프레임', desc: '이중 테두리 + 모서리 장식', colors: { main: '#2e4a3e', accent: '#c8a96a', paper: '#fbf8f1', ink: '#1f2a24' } },
+    { id: 'gradient', cat: 'modern',  name: '그라데이션',      desc: '그라데이션 헤더 + 칩',   colors: { main: '#5b4bc4', accent: '#ff7eb3', paper: '#ffffff', ink: '#24203a' } },
+    { id: 'swiss', cat: 'office',     name: '스위스 넘버',     desc: '거대 번호 + 굵은 괘선',  colors: { main: '#111111', accent: '#e63946', paper: '#ffffff', ink: '#111111' } },
+    { id: 'lucid',       cat: 'sig',     name: '루시드 드롭',     desc: '보석 물방울 + 반짝임',     colors: { main: '#7C5CEB', accent: '#EE6FA2', paper: '#FFFFFF', ink: '#2A2639' } },
+    { id: 'aurora',      cat: 'sig',     name: '오로라',          desc: '밤하늘 오로라 빛',         colors: { main: '#1A1638', accent: '#45E0C6', paper: '#FFFFFF', ink: '#1A1638' } },
+    { id: 'glass',       cat: 'sig',     name: '글래스',          desc: '빛 번짐 위 유리판',        colors: { main: '#7C5CEB', accent: '#4FBFE3', paper: '#F6F3FF', ink: '#2A2639' } },
+    { id: 'starry',      cat: 'sig',     name: '별밤',            desc: '초승달 + 별가루',          colors: { main: '#1C2551', accent: '#FFD86B', paper: '#FDFAF0', ink: '#1C2551' } },
+    { id: 'washi',       cat: 'cute',    name: '마스킹테이프',    desc: '손글씨 + 테이프 두 장',    colors: { main: '#F29BB0', accent: '#6CC4B5', paper: '#FFFDF6', ink: '#3C3836' } },
+    { id: 'memphis',     cat: 'cute',    name: '멤피스 팝',       desc: '도형 콘페티 + 오프셋',     colors: { main: '#FF6B6B', accent: '#4ECDC4', paper: '#FFFAF0', ink: '#2B2D42' } },
+    { id: 'gingham',     cat: 'cute',    name: '깅엄 체크',       desc: '피크닉 체크 + 스캘럽',     colors: { main: '#E5596F', accent: '#FFB86B', paper: '#FFFDF8', ink: '#4A2E2E' } },
+    { id: 'botanical',   cat: 'cute',    name: '보태니컬',        desc: '잎 가지 + 열매',           colors: { main: '#5B7F5A', accent: '#E39A9A', paper: '#FBF8F0', ink: '#2F3A2E' } },
+    { id: 'ticket',      cat: 'cute',    name: '티켓',            desc: '절취선 + 번호 스텁',       colors: { main: '#EF476F', accent: '#FFD166', paper: '#FFF8EC', ink: '#2B2D42' } },
+    { id: 'ribbon',      cat: 'cute',    name: '리본 배너',       desc: '제비꼬리 리본 제목',       colors: { main: '#D64550', accent: '#F6BD60', paper: '#FFF8F0', ink: '#3A2E2A' } },
+    { id: 'bookcloth',   cat: 'classic', name: '양장 금박',       desc: '천 커버 + 금박 프레임',    colors: { main: '#283B63', accent: '#D4AF37', paper: '#FFFFFF', ink: '#283B63' } },
+    { id: 'certificate', cat: 'classic', name: '상장',            desc: '지문 무늬 + 금빛 인장',    colors: { main: '#1D4E89', accent: '#C9A227', paper: '#FFFDF5', ink: '#1F2430' } },
+    { id: 'hanji',       cat: 'classic', name: '한지 단청',       desc: '단청 띠 + 붓글씨',         colors: { main: '#2A6B5F', accent: '#C0392B', paper: '#F4ECDA', ink: '#2B2520' } },
+    { id: 'colorcode',   cat: 'office',  name: '컬러 코딩',       desc: '3색 띠 + 번호 블록',       colors: { main: '#2563EB', accent: '#F59E0B', paper: '#FFFFFF', ink: '#111827' } },
+    { id: 'editorial',   cat: 'modern',  name: '매거진',          desc: '에디토리얼 세리프',        colors: { main: '#111111', accent: '#C2410C', paper: '#FBFAF7', ink: '#111111' } },
+    { id: 'neon',        cat: 'retro',   name: '네온사인',        desc: '어둠 속 네온 튜브',        colors: { main: '#15101F', accent: '#FF4FD8', paper: '#F7F3FF', ink: '#6FF3FF' } },
+    { id: 'chalk',       cat: 'retro',   name: '칠판',            desc: '분필 손글씨 + 나무 틀',    colors: { main: '#2F4A3A', accent: '#9B6A3C', paper: '#F4F1E8', ink: '#FFE58F' } },
+    { id: 'pixel',       cat: 'retro',   name: '픽셀 레트로',     desc: '8비트 테두리 + 하트',      colors: { main: '#5A4FCF', accent: '#FF6F91', paper: '#FFFBEA', ink: '#1F1B2D' } },
+    { id: 'receipt',     cat: 'retro',   name: '영수증',          desc: '톱니 가장자리 + 점선',     colors: { main: '#3F3F46', accent: '#DC2626', paper: '#F6F3EC', ink: '#1F1F23' } },
+    { id: 'dymo',        cat: 'retro',   name: '엠보싱 테이프',   desc: '라벨기 테이프 글자',       colors: { main: '#232428', accent: '#D62839', paper: '#F2EFE9', ink: '#232428' } }
   ];
+  F.TPL_CATS = [['all','전체'],['sig','루시 시그니처'],['office','오피스'],['modern','모던'],['cute','감성·귀여움'],['classic','클래식'],['retro','레트로·다크']];
 
   /* 컬러 팔레트 */
   F.PALETTES = [
@@ -92,7 +114,11 @@ window.FLS = window.FLS || {};
     { name: '블루프린트',   main: '#123f6e', accent: '#8fd3ff', paper: '#f4f8fc', ink: '#0d2238' },
     { name: '올리브',       main: '#6b7a2a', accent: '#e07a3f', paper: '#fbfaf2', ink: '#2c3016' },
     { name: '코랄',         main: '#ff6f61', accent: '#355c7d', paper: '#ffffff', ink: '#2b2d42' },
-    { name: '퍼플 나이트',  main: '#3d2c6b', accent: '#e6b450', paper: '#fbf9ff', ink: '#231a3d' }
+    { name: '퍼플 나이트',  main: '#3d2c6b', accent: '#e6b450', paper: '#fbf9ff', ink: '#231a3d' },
+    { name: '루시 라벤더',  main: '#7C5CEB', accent: '#EE6FA2', paper: '#FFFFFF', ink: '#2A2639' },
+    { name: '루시 스카이',  main: '#4FBFE3', accent: '#B99BFF', paper: '#FFFFFF', ink: '#20384A' },
+    { name: '루시 로즈',    main: '#EE6FA2', accent: '#7C5CEB', paper: '#FFFAFC', ink: '#3A2433' },
+    { name: '미드나잇',     main: '#1A1638', accent: '#45E0C6', paper: '#FFFFFF', ink: '#1A1638' }
   ];
 
   /* 웹 글꼴 (Google Fonts / jsDelivr) */
@@ -115,7 +141,12 @@ window.FLS = window.FLS || {};
     ['Oswald (숫자용)', "'Oswald',sans-serif"],
     ['Bebas Neue (숫자용)', "'Bebas Neue',sans-serif"],
     ['Space Mono (영문)', "'Space Mono',monospace"],
-    ['Cormorant (영문)', "'Cormorant Garamond',serif"]
+    ['Cormorant (영문)', "'Cormorant Garamond',serif"],
+    ['나눔펜 손글씨', "'Nanum Pen Script',cursive"],
+    ['나눔붓 손글씨', "'Nanum Brush Script',cursive"],
+    ['개구 손글씨', "'Gaegu',cursive"],
+    ['Playfair (영문)', "'Playfair Display',serif"],
+    ['Press Start (픽셀 영문)', "'Press Start 2P',monospace"]
   ];
 
   F.SAMPLE_SETS = [

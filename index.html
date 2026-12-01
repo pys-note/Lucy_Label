@@ -3,29 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="하드종이 파일철·클리어화일·L홀더 제목 라벨을 A4에 최적 배치해 인쇄하는 웹앱">
-<title>파일철 라벨 스튜디오</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%231f3a5f'/%3E%3Crect x='9' y='8' width='14' height='6' rx='1' fill='%23c9a227'/%3E%3Crect x='9' y='17' width='3' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="루시라벨 — 하드종이 파일철·클리어화일·L홀더 제목 라벨을 예쁘게 만들어 A4에 최적 배치해 인쇄하는 웹앱">
+<meta name="theme-color" content="#B99BFF">
+<meta name="apple-mobile-web-app-title" content="루시라벨">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>루시라벨 · Lucy Label</title>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Song+Myung&family=Hahmlet:wght@400;700;900&family=Gothic+A1:wght@400;700;800;900&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Song+Myung&family=Hahmlet:wght@400;700;900&family=Gothic+A1:wght@400;700;800;900&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Gaegu:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Press+Start+2P&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/templates.css">
+<link rel="stylesheet" href="css/templates2.css">
 </head>
 <body>
 <div id="app">
   <!-- ============ 사이드 패널 ============ -->
   <aside id="side" class="ui">
     <header class="brand">
-      <svg viewBox="0 0 40 40" class="brand-mark" aria-hidden="true">
-        <rect x="7" y="4" width="26" height="32" rx="3.5" fill="#1f3a5f"/>
-        <rect x="7" y="4" width="6" height="32" rx="2" fill="#16304f"/>
-        <rect x="16" y="10" width="13" height="7" rx="1.2" fill="#c9a227"/>
-        <rect x="8.6" y="12" width="2.8" height="16" rx=".8" fill="#f4efe4"/>
-        <path d="M16 21h13M16 25h9" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <div class="brand-txt"><b>파일철 라벨 스튜디오</b><small>File Label Studio · A4 재단 라벨</small></div>
+      <svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="bmt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6D3"/><stop offset=".5" stop-color="#C9B0FF"/><stop offset="1" stop-color="#99DFF8"/></linearGradient>
+<linearGradient id="bmg" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FF9CC6"/><stop offset=".5" stop-color="#B99BFF"/><stop offset="1" stop-color="#7FD6F6"/></linearGradient>
+<linearGradient id="bmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EDFF"/></linearGradient>
+<linearGradient id="bmb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7FB3"/><stop offset="1" stop-color="#E24C8E"/></linearGradient>
+<filter id="bmsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="16" stdDeviation="16" flood-color="#5b3aa8" flood-opacity=".35"/></filter>
+<filter id="bmts" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#6a4ab8" flood-opacity=".28"/></filter>
+<filter id="bmbl"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="bmgl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+<radialGradient id="bmsheen" cx=".3" cy=".05" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><rect x="56" y="48" width="912" height="912" rx="232" fill="url(#bmt)" filter="url(#bmts)"/><rect x="56" y="48" width="912" height="912" rx="232" fill="url(#bmsheen)"/><rect x="56" y="48" width="912" height="912" rx="232" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6"/><g transform="rotate(-12 500 480)">
+<path d="M330 300 H742 a44 44 0 0 1 44 44 V616 a44 44 0 0 1 -44 44 H330 L212 480 Z" fill="url(#bmp)" filter="url(#bmsh)"/>
+<path d="M330 300 H742 a44 44 0 0 1 44 44 V616 a44 44 0 0 1 -44 44 H330 L212 480 Z" fill="none" stroke="#D9CCFB" stroke-width="6"/>
+<circle cx="292" cy="480" r="30" fill="#D9CCFB" stroke="#B9A6F2" stroke-width="6"/>
+<rect x="372" y="368" width="330" height="86" rx="26" fill="url(#bmb)"/>
+<rect x="398" y="384" width="190" height="10" rx="5" fill="#fff" fill-opacity=".45"/>
+
+</g>
+<path d="M296 523 C 236 440, 176 330, 116 252" fill="none" stroke="#8E80B8" stroke-width="12" stroke-linecap="round"/><polygon points="736.0,324.7 897.1,631.3 917.0,734.8 876.3,831.9 788.7,890.2 683.3,890.2 595.7,831.9 555.0,734.8 574.9,631.3" fill="url(#bmg)" filter="url(#bmsh)"/>
+<polygon points="721.4,683.2 736.0,324.7 897.1,631.3" fill="#fff" fill-opacity="0.284"/>
+<polygon points="721.4,683.2 897.1,631.3 917.0,734.8" fill="#583496" fill-opacity="0.170"/>
+<polygon points="721.4,683.2 917.0,734.8 876.3,831.9" fill="#583496" fill-opacity="0.254"/>
+<polygon points="721.4,683.2 876.3,831.9 788.7,890.2" fill="#583496" fill-opacity="0.272"/>
+<polygon points="721.4,683.2 788.7,890.2 683.3,890.2" fill="#583496" fill-opacity="0.226"/>
+<polygon points="721.4,683.2 683.3,890.2 595.7,831.9" fill="#583496" fill-opacity="0.123"/>
+<polygon points="721.4,683.2 595.7,831.9 555.0,734.8" fill="#fff" fill-opacity="0.144"/>
+<polygon points="721.4,683.2 555.0,734.8 574.9,631.3" fill="#fff" fill-opacity="0.349"/>
+<polygon points="721.4,683.2 574.9,631.3 736.0,324.7" fill="#fff" fill-opacity="0.465"/>
+<polygon points="727.6,532.7 795.2,661.4 803.6,704.9 786.5,745.7 749.7,770.2 705.4,770.2 668.6,745.7 651.5,704.9 659.9,661.4" fill="#fff" fill-opacity=".27"/>
+<polygon points="736.0,324.7 897.1,631.3 917.0,734.8 876.3,831.9 788.7,890.2 683.3,890.2 595.7,831.9 555.0,734.8 574.9,631.3" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="7.3" stroke-linejoin="round"/>
+<line x1="736.0" y1="393.9" x2="732.4" y2="683.2" stroke="#4a2c80" stroke-opacity=".75" stroke-width="11.8" stroke-linecap="round"/>
+<circle cx="732.4" cy="712.4" r="27.3" fill="#4a2c80" fill-opacity=".78" stroke="#fff" stroke-opacity=".8" stroke-width="5.5"/>
+<line x1="623.2" y1="697.8" x2="681.4" y2="500.8" stroke="#fff" stroke-opacity=".7" stroke-width="16.4" stroke-linecap="round" filter="url(#bmbl)"/>
+<circle cx="736.0" cy="324.7" r="40.0" fill="#fff" fill-opacity=".85" filter="url(#bmgl)"/>
+<polygon points="736.0,288.3 743.3,317.4 772.4,324.7 743.3,332.0 736.0,361.1 728.7,332.0 699.6,324.7 728.7,317.4" fill="#fff"/><circle cx="846" cy="196" r="80" fill="#fff" fill-opacity=".6" filter="url(#bmgl)"/><polygon points="846.0,86.0 868.0,174.0 956.0,196.0 868.0,218.0 846.0,306.0 824.0,218.0 736.0,196.0 824.0,174.0" fill="#fff"/></svg>
+      <div class="brand-txt"><b>루시라벨</b><small>Lucy Label · 파일철 제목 라벨 공방</small></div>
+      <i class="spark brand-sp s1"></i><i class="spark brand-sp s2"></i><i class="spark brand-sp s3"></i>
     </header>
 
     <div class="profile-bar" id="profileBar"></div>
@@ -97,7 +132,8 @@
       <!-- 디자인 -->
       <section class="pane" id="pane-design">
         <div class="card">
-          <h3>템플릿 <small>15종 · 모든 용품 공용</small></h3>
+          <h3>템플릿 <small id="tplCount">35종 · 모든 용품 공용</small></h3>
+          <div id="tplCats" class="tpl-cats"></div>
           <div id="tplGrid" class="tpl-grid"></div>
         </div>
         <div class="card">
@@ -250,7 +286,7 @@
         <button class="btn sm ghost" id="zoomFit">맞춤</button>
       </div>
       <div class="tb-info" id="info"></div>
-      <button class="btn primary" id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>인쇄 / PDF</button>
+      <button class="btn primary" id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>인쇄 / PDF<i class="spark"></i></button>
     </div>
     <div id="stage"><div id="scaler"><div id="pages"></div></div></div>
   </main>
