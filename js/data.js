@@ -3,7 +3,7 @@ window.FLS = window.FLS || {};
 (function (F) {
   'use strict';
 
-  F.VERSION = '1.1.0';
+  F.VERSION = '1.2.0';
   F.APP_NAME = '루시라벨';
 
   /* 라벨 내용 항목 */
@@ -14,16 +14,17 @@ window.FLS = window.FLS || {};
     { key: 'year',  ph: '예) 2026' },
     { key: 'dept',  ph: '예) 경영지원팀' },
     { key: 'no',    ph: '예) 01' },
-    { key: 'note',  ph: '예) 5년' }
+    { key: 'note',  ph: '예) 5년' },
+    { key: 'company', ph: '예) 주식회사 루시' }
   ];
-  F.DEFAULT_CAPTIONS = { cat: '분류', title: '제목', sub: '부제', year: '기간', dept: '부서', no: '번호', note: '보존' };
+  F.DEFAULT_CAPTIONS = { cat: '분류', title: '제목', sub: '부제', year: '기간', dept: '부서', no: '번호', note: '보존', company: '회사' };
 
   /* 구역 슬롯 (한 세트 = 최대 3구역) */
   F.KINDS = ['front', 'spine', 'tab'];
 
-  const ALL = { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 1 };
-  const SPINE = { cat: 1, title: 1, sub: 0, year: 1, dept: 1, no: 1, note: 0 };
-  const SMALL = { cat: 1, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0 };
+  const ALL = { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 1, company: 1 };
+  const SPINE = { cat: 1, title: 1, sub: 0, year: 1, dept: 1, no: 1, note: 0, company: 0 };
+  const SMALL = { cat: 1, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0, company: 0 };
   const sec = (name, enabled, w, h, fields, orient) => ({ name, enabled, w, h, orient: orient || 'auto', fields: Object.assign({}, fields) });
 
   /* 용품 프로필 — 치수는 시작값. 실제 제품을 자로 재서 수정하세요. */
@@ -50,9 +51,9 @@ window.FLS = window.FLS || {};
       id: 'lholder', name: 'L홀더 (A4)', icon: 'lholder',
       desc: '상단 제목 띠 · 모서리 인덱스',
       sections: {
-        front: sec('상단 제목 띠', true, 150, 26, { cat: 1, title: 1, sub: 1, year: 1, dept: 0, no: 1, note: 0 }),
+        front: sec('상단 제목 띠', true, 150, 26, { cat: 1, title: 1, sub: 1, year: 1, dept: 0, no: 1, note: 0, company: 0 }),
         spine: sec('모서리 인덱스', true, 60, 18, SMALL),
-        tab:   sec('보조 라벨', false, 45, 15, { cat: 0, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0 })
+        tab:   sec('보조 라벨', false, 45, 15, { cat: 0, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0, company: 0 })
       }
     }
   ];
@@ -93,7 +94,12 @@ window.FLS = window.FLS || {};
     { id: 'chalk',       cat: 'retro',   name: '칠판',            desc: '분필 손글씨 + 나무 틀',    colors: { main: '#2F4A3A', accent: '#9B6A3C', paper: '#F4F1E8', ink: '#FFE58F' } },
     { id: 'pixel',       cat: 'retro',   name: '픽셀 레트로',     desc: '8비트 테두리 + 하트',      colors: { main: '#5A4FCF', accent: '#FF6F91', paper: '#FFFBEA', ink: '#1F1B2D' } },
     { id: 'receipt',     cat: 'retro',   name: '영수증',          desc: '톱니 가장자리 + 점선',     colors: { main: '#3F3F46', accent: '#DC2626', paper: '#F6F3EC', ink: '#1F1F23' } },
-    { id: 'dymo',        cat: 'retro',   name: '엠보싱 테이프',   desc: '라벨기 테이프 글자',       colors: { main: '#232428', accent: '#D62839', paper: '#F2EFE9', ink: '#232428' } }
+    { id: 'dymo',        cat: 'retro',   name: '엠보싱 테이프',   desc: '라벨기 테이프 글자',       colors: { main: '#232428', accent: '#D62839', paper: '#F2EFE9', ink: '#232428' } },
+    { id: 'holo',        cat: 'sig',     name: '홀로그램',        desc: '무지갯빛 포일 + 반짝임',   colors: { main: '#9B7BF4', accent: '#EE6FA2', paper: '#FFFFFF', ink: '#2A2639' } },
+    { id: 'corporate',   cat: 'office',  name: '기업 CI',         desc: '회사명 로고 + 사선 코너',  colors: { main: '#0F4C9C', accent: '#18B4A6', paper: '#FFFFFF', ink: '#14213D' } },
+    { id: 'bento',       cat: 'modern',  name: '벤토 그리드',     desc: '둥근 타일 모듈 배치',      colors: { main: '#4F46E5', accent: '#FCD34D', paper: '#FFFFFF', ink: '#1E1B4B' } },
+    { id: 'lace',        cat: 'cute',    name: '프린세스 레이스', desc: '레이스 테두리 + 리본',     colors: { main: '#E88FB0', accent: '#B68AD8', paper: '#FFF9FB', ink: '#5A3A4A' } },
+    { id: 'circuit',     cat: 'retro',   name: '서킷 보드',       desc: '기판 회로 + IC 칩',        colors: { main: '#0F3D2E', accent: '#D4A84B', paper: '#E8FFF4', ink: '#0F3D2E' } }
   ];
   F.TPL_CATS = [['all','전체'],['sig','루시 시그니처'],['office','오피스'],['modern','모던'],['cute','감성·귀여움'],['classic','클래식'],['retro','레트로·다크']];
 
@@ -150,8 +156,8 @@ window.FLS = window.FLS || {};
   ];
 
   F.SAMPLE_SETS = [
-    { cat: '회계', title: '지출결의서', sub: '상반기 (1월~6월)', year: '2026', dept: '경영지원팀', no: '01', note: '보존 5년', color: null },
-    { cat: '회계', title: '세금계산서 철', sub: '매입·매출', year: '2026', dept: '경영지원팀', no: '02', note: '보존 5년', color: null },
-    { cat: '인사', title: '근로계약서', sub: '정규직·계약직', year: '2026', dept: '경영지원팀', no: '03', note: '영구', color: null }
+    { cat: '회계', title: '지출결의서', sub: '상반기 (1월~6월)', year: '2026', dept: '경영지원팀', no: '01', note: '보존 5년', company: '주식회사 루시', color: null },
+    { cat: '회계', title: '세금계산서 철', sub: '매입·매출', year: '2026', dept: '경영지원팀', no: '02', note: '보존 5년', company: '주식회사 루시', color: null },
+    { cat: '인사', title: '근로계약서', sub: '정규직·계약직', year: '2026', dept: '경영지원팀', no: '03', note: '영구', company: '주식회사 루시', color: null }
   ];
 })(window.FLS);

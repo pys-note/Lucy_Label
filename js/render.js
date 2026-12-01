@@ -44,7 +44,7 @@ window.FLS = window.FLS || {};
     const has = {}; F.FIELDS.forEach(f => { has[f.key] = !!val(f.key); });
     const head = field('cat') + field('no');
     const body = field('title', ' fit-title') + field('sub');
-    const foot = field('year') + field('dept') + field('note');
+    const foot = field('company') + field('year') + field('dept') + field('note');
 
     const el = document.createElement('div');
     const cls = ['lbl', 't-' + (design.template || 'classic'), 's-' + shape];
@@ -73,7 +73,7 @@ window.FLS = window.FLS || {};
   }
   function fitOne(el, base) {
     el.style.fontSize = base + 'px';
-    if (!over(el)) return base;
+    if (!over(el)) { el.style.fontSize = ''; return base; }
     let lo = base * 0.12, hi = base;
     for (let i = 0; i < 11; i++) { const mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if (over(el)) hi = mid; else lo = mid; }
     el.style.fontSize = lo + 'px';

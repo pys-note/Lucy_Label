@@ -13,7 +13,7 @@
 
   /* ================= 상태 ================= */
   const profileById = id => F.PROFILES.find(p => p.id === id) || F.PROFILES[0];
-  function blankSet(o) { return Object.assign({ id: uid(), cat: '', title: '', sub: '', year: '', dept: '', no: '', note: '', color: null }, o || {}); }
+  function blankSet(o) { return Object.assign({ id: uid(), cat: '', title: '', sub: '', year: '', dept: '', no: '', note: '', company: '', color: null }, o || {}); }
   function defaultProject() {
     const t = F.TEMPLATES.find(x => x.id === 'lucid') || F.TEMPLATES[0];
     return {
@@ -104,7 +104,7 @@
   let rq = 0;
   function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderPages(); }); }
   function labelKey(set, kind, dk) {
-    return JSON.stringify([set.cat, set.title, set.sub, set.year, set.dept, set.no, set.note, set.color, kind, P.sections[kind]]) + dk;
+    return JSON.stringify([set.cat, set.title, set.sub, set.year, set.dept, set.no, set.note, set.company, set.color, kind, P.sections[kind]]) + dk;
   }
   function renderPages() {
     const lay = getLayout();
@@ -199,7 +199,7 @@
     const b = e.target.closest('[data-prof]'); if (!b || b.dataset.prof === P.profile) return;
     P.profSecs[P.profile] = clone(P.sections);
     P.profile = b.dataset.prof;
-    P.sections = P.profSecs[P.profile] ? clone(P.profSecs[P.profile]) : clone(profileById(P.profile).sections);
+    P.sections = P.profSecs[P.profile] ? normalize({ profile: P.profile, sections: P.profSecs[P.profile] }).sections : clone(profileById(P.profile).sections);
     renderProfiles(); renderSecEditors(); renderPresets(); scheduleRender(); commit();
     toast(`${profileById(P.profile).name} 규격으로 바꿨어요`);
   });
@@ -227,7 +227,7 @@
         </span>
       </div>
       <div class="si-body">
-        ${inp('cat')}${inp('no')}${inp('title', 1)}${inp('sub', 1)}${inp('year')}${inp('dept')}${inp('note', 1)}
+        ${inp('cat')}${inp('no')}${inp('title', 1)}${inp('sub', 1)}${inp('year')}${inp('dept')}${inp('note')}${inp('company')}
         <label class="si-color"><input type="checkbox" data-coloron${s.color ? ' checked' : ''}> 개별 메인 색 <input type="color" data-color-set value="${esc(s.color || P.design.colors.main)}"></label>
       </div></div>`;
   }
@@ -336,7 +336,7 @@
     if (!P.sets.some(s => s.id === UI.active)) UI.active = null;
     structural(); toast(`${ids.length}개 세트를 삭제했어요 · Ctrl+Z로 되돌리기`);
   }
-  const contentOf = s => { const o = {}; ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note', 'color'].forEach(k => o[k] = s[k]); return o; };
+  const contentOf = s => { const o = {}; ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note', 'company', 'color'].forEach(k => o[k] = s[k]); return o; };
 
   async function copySets() {
     const ids = targets(); if (!ids.length) { toast('복사할 세트를 선택하거나 펼쳐 주세요'); return; }
@@ -440,7 +440,7 @@
     if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
     return rows.filter(r => r.some(c => c.trim() !== ''));
   }
-  const TSV_ORDER = ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note'];
+  const TSV_ORDER = ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note', 'company'];
   function renderTsvMap() {
     const rows = parseTSV($('#tsvInput').value);
     const cols = Math.min(12, rows.reduce((m, r) => Math.max(m, r.length), 0));
@@ -471,7 +471,7 @@
   };
 
   /* ================= 디자인 ================= */
-  const SAMPLE = { cat: '회계', title: '지출결의서', sub: '상반기', year: '2026', dept: '경영지원팀', no: '01', note: '5년' };
+  const SAMPLE = { cat: '회계', title: '지출결의서', sub: '상반기', year: '2026', dept: '경영지원팀', no: '01', note: '5년', company: '주식회사 루시' };
   function renderTplCats() {
     const cnt = c => c === 'all' ? F.TEMPLATES.length : F.TEMPLATES.filter(t => t.cat === c).length;
     $('#tplCats').innerHTML = F.TPL_CATS.map(([id, name]) => `<button data-cat="${id}" class="${UI.tplCat === id ? 'on' : ''}">${id === 'sig' ? '✦ ' : ''}${esc(name)}<i>${cnt(id)}</i></button>`).join('');
@@ -485,8 +485,8 @@
     renderTplCats();
     const g = $('#tplGrid');
     const list = F.TEMPLATES.map((t, i) => [t, i]).filter(([t]) => UI.tplCat === 'all' || t.cat === UI.tplCat);
-    g.innerHTML = list.map(([t, i]) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}${i >= 15 ? '<span class="tag">NEW</span>' : ''}</b><small>${esc(t.desc)}</small></button>`).join('');
-    const wide = { w: 120, h: 50, orient: 'wide', fields: { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 0 } };
+    g.innerHTML = list.map(([t, i]) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}${i >= 35 ? '<span class="tag">NEW</span>' : ''}</b><small>${esc(t.desc)}</small></button>`).join('');
+    const wide = { w: 120, h: 50, orient: 'wide', fields: { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 0, company: 1 } };
     const vert = { w: 20, h: 50, orient: 'vert', fields: { cat: 1, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0 } };
     $$('.tpl', g).forEach(b => {
       const t = F.TEMPLATES.find(x => x.id === b.dataset.tpl);

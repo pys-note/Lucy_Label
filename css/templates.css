@@ -26,6 +26,8 @@
 .lbl .f-title .v{font-family:var(--uft,var(--ft));font-weight:var(--utw,var(--tw));word-break:keep-all;letter-spacing:-.01em}
 .lbl .f-title .v.wrap{white-space:pre-line;text-align:inherit}
 .lbl .f-no .v{font-variant-numeric:tabular-nums}
+.lbl .f-company .v{font-weight:700}
+.lbl:not(.t-official) .f-company .cap{display:none!important}
 
 /* ---------- 형태: 가로 기본형 ---------- */
 .s-wide .lb-in{display:flex;flex-direction:column;gap:calc(var(--u)*.035)}
