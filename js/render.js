@@ -68,8 +68,13 @@ window.FLS = window.FLS || {};
   function over(el) {
     const f = el.parentElement;
     if (el.__vert === undefined) el.__vert = getComputedStyle(el).writingMode.indexOf('vertical') === 0;
-    if (el.__vert) return el.scrollHeight > el.clientHeight + 0.8 || el.offsetWidth > f.clientWidth + 0.8;
-    return el.scrollWidth > el.clientWidth + 0.8 || el.offsetHeight > f.clientHeight + 0.8;
+    if (el.__padV === undefined) {
+      const cs = getComputedStyle(f);
+      el.__padV = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      el.__padH = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    }
+    if (el.__vert) return el.scrollHeight > el.clientHeight + 0.8 || el.offsetWidth > f.clientWidth - el.__padH + 0.8;
+    return el.scrollWidth > el.clientWidth + 0.8 || el.offsetHeight > f.clientHeight - el.__padV + 0.8;
   }
   function fitOne(el, base) {
     el.style.fontSize = base + 'px';

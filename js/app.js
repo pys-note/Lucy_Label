@@ -485,7 +485,7 @@
     renderTplCats();
     const g = $('#tplGrid');
     const list = F.TEMPLATES.map((t, i) => [t, i]).filter(([t]) => UI.tplCat === 'all' || t.cat === UI.tplCat);
-    g.innerHTML = list.map(([t, i]) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}${i >= 35 ? '<span class="tag">NEW</span>' : ''}</b><small>${esc(t.desc)}</small></button>`).join('');
+    g.innerHTML = list.map(([t, i]) => `<button class="tpl${P.design.template === t.id ? ' on' : ''}" data-tpl="${t.id}"><div class="tpl-prev"><div class="tp-in"></div></div><b>${String(i + 1).padStart(2, '0')} ${esc(t.name)}${i >= 40 ? '<span class="tag">NEW</span>' : ''}</b><small>${esc(t.desc)}</small></button>`).join('');
     const wide = { w: 120, h: 50, orient: 'wide', fields: { cat: 1, title: 1, sub: 1, year: 1, dept: 1, no: 1, note: 0, company: 1 } };
     const vert = { w: 20, h: 50, orient: 'vert', fields: { cat: 1, title: 1, sub: 0, year: 0, dept: 0, no: 1, note: 0 } };
     $$('.tpl', g).forEach(b => {

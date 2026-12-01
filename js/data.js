@@ -3,7 +3,7 @@ window.FLS = window.FLS || {};
 (function (F) {
   'use strict';
 
-  F.VERSION = '1.2.0';
+  F.VERSION = '1.3.0';
   F.APP_NAME = '루시라벨';
 
   /* 라벨 내용 항목 */
@@ -99,7 +99,12 @@ window.FLS = window.FLS || {};
     { id: 'corporate',   cat: 'office',  name: '기업 CI',         desc: '회사명 로고 + 사선 코너',  colors: { main: '#0F4C9C', accent: '#18B4A6', paper: '#FFFFFF', ink: '#14213D' } },
     { id: 'bento',       cat: 'modern',  name: '벤토 그리드',     desc: '둥근 타일 모듈 배치',      colors: { main: '#4F46E5', accent: '#FCD34D', paper: '#FFFFFF', ink: '#1E1B4B' } },
     { id: 'lace',        cat: 'cute',    name: '프린세스 레이스', desc: '레이스 테두리 + 리본',     colors: { main: '#E88FB0', accent: '#B68AD8', paper: '#FFF9FB', ink: '#5A3A4A' } },
-    { id: 'circuit',     cat: 'retro',   name: '서킷 보드',       desc: '기판 회로 + IC 칩',        colors: { main: '#0F3D2E', accent: '#D4A84B', paper: '#E8FFF4', ink: '#0F3D2E' } }
+    { id: 'circuit',     cat: 'retro',   name: '서킷 보드',       desc: '기판 회로 + IC 칩',        colors: { main: '#0F3D2E', accent: '#D4A84B', paper: '#E8FFF4', ink: '#0F3D2E' } },
+    { id: 'approval',    cat: 'office',  name: '결재 서류',       desc: '결재란(담당·팀장·대표) 칸', colors: { main: '#2B3A55', accent: '#C8102E', paper: '#FFFFFF', ink: '#1E2430' } },
+    { id: 'archive',     cat: 'office',  name: '보존 문서',       desc: '모눈 서식 + 보존기간 배지', colors: { main: '#1F5F5B', accent: '#D9822B', paper: '#FBFBF8', ink: '#1E2B2A' } },
+    { id: 'circleidx',   cat: 'office',  name: '서클 인덱스',     desc: '동그라미 번호 + 점선 정보줄', colors: { main: '#1E6FD9', accent: '#F2B33D', paper: '#FFFFFF', ink: '#172033' } },
+    { id: 'formfield',   cat: 'office',  name: '입력 서식',       desc: '항목명이 위에 붙은 칸 서식', colors: { main: '#475B7A', accent: '#2BB0A0', paper: '#F7F8FB', ink: '#1C2433' } },
+    { id: 'yearbook',    cat: 'office',  name: '연도 강조',       desc: '연도 블록 + 타임라인 선',   colors: { main: '#8A1C3A', accent: '#E4B363', paper: '#FFFFFF', ink: '#241A1E' } }
   ];
   F.TPL_CATS = [['all','전체'],['sig','루시 시그니처'],['office','오피스'],['modern','모던'],['cute','감성·귀여움'],['classic','클래식'],['retro','레트로·다크']];
 

@@ -1,6 +1,6 @@
 /* 루시라벨 서비스워커 — 네트워크 우선, 오프라인일 때만 캐시 사용 (업데이트가 바로 반영되도록) */
-const CACHE = 'lucy-label-v1.2.0';
-const SHELL = ['./', './index.html', './css/app.css', './css/templates.css', './css/templates2.css', './css/templates3.css',
+const CACHE = 'lucy-label-v1.3.0';
+const SHELL = ['./', './index.html', './css/app.css', './css/templates.css', './css/templates2.css', './css/templates3.css', './css/templates4.css',
   './js/data.js', './js/layout.js', './js/render.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
