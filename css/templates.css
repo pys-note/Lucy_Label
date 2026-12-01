@@ -1,0 +1,435 @@
+@charset "UTF-8";
+/* =========================================================
+   파일철 라벨 스튜디오 — 라벨 템플릿 15종
+   모든 치수는 --u(라벨 기준 단위, mm)에 비례 → 어떤 규격에도 맞춰짐
+   형태: .s-wide(가로 기본형) .s-strip(가로 한줄형) .s-vert(세로쓰기)
+   ========================================================= */
+
+/* ---------- 공통 베이스 ---------- */
+.lbl{position:relative;overflow:hidden;box-sizing:border-box;background:var(--paper);color:var(--ink);
+  font-family:var(--ufb,var(--fb));line-height:1.15;font-kerning:normal;text-rendering:geometricPrecision;
+  --fb:'Pretendard Variable','Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;--ft:var(--fb);--tw:800;
+  --pad:calc(var(--u)*.1);--pt:var(--pad);--pb:var(--pad);--pl:var(--pad);--pr:var(--pad);
+  --line:max(.2mm,calc(var(--u)*.007));
+  --main-soft:color-mix(in srgb,var(--main) 13%,var(--paper));
+  --main-mid:color-mix(in srgb,var(--main) 42%,var(--paper));
+  --ink-soft:color-mix(in srgb,var(--ink) 62%,var(--paper));
+  --accent-ink:color-mix(in srgb,var(--accent) 72%,var(--ink));
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lbl *{box-sizing:border-box}
+.lb-deco{position:absolute;inset:0;pointer-events:none}
+.lb-deco i{position:absolute;display:block;font-style:normal}
+.lb-in{position:absolute;top:var(--pt);bottom:var(--pb);left:var(--pl);right:var(--pr);min-width:0;min-height:0;z-index:1}
+.lbl .f{min-width:0;min-height:0;display:flex;align-items:center;overflow:hidden;gap:.35em}
+.lbl .f .cap{display:none;font-style:normal;flex:none;white-space:nowrap}
+.lbl .f .v{display:block;min-width:0;max-width:100%;overflow:hidden;white-space:pre;line-height:1.16}
+.lbl .f-title .v{font-family:var(--uft,var(--ft));font-weight:var(--utw,var(--tw));word-break:keep-all;letter-spacing:-.01em}
+.lbl .f-title .v.wrap{white-space:pre-line;text-align:inherit}
+.lbl .f-no .v{font-variant-numeric:tabular-nums}
+
+/* ---------- 형태: 가로 기본형 ---------- */
+.s-wide .lb-in{display:flex;flex-direction:column;gap:calc(var(--u)*.035)}
+.s-wide .lb-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*.08)}
+.s-wide .lb-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.02)}
+.s-wide .f-cat{font-size:calc(var(--u)*.085*var(--bs));max-width:calc(var(--w)*.6)}
+.s-wide .f-no{font-size:calc(var(--u)*.1*var(--bs));max-width:calc(var(--w)*.36);margin-left:auto}
+.s-wide .f-title{flex:1 1 auto;justify-content:center;text-align:center;font-size:calc(var(--u)*.23*var(--ts))}
+.s-wide .f-sub{flex:none;justify-content:center;font-size:calc(var(--u)*.092*var(--bs));color:var(--ink-soft)}
+.s-wide .lb-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.1);font-size:calc(var(--u)*.068*var(--bs))}
+.s-wide .lb-foot .f{flex:none}
+.s-wide .lb-foot .cap{display:inline;opacity:.62;font-size:.86em;font-weight:600}
+
+/* ---------- 형태: 가로 한줄형 ---------- */
+.s-strip{--pad:calc(var(--u)*.14)}
+.s-strip .lb-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"cat title title no" "cat sub foot no";column-gap:calc(var(--u)*.16);align-items:center}
+.s-strip .lb-head,.s-strip .lb-body{display:contents}
+.s-strip .f-cat{grid-area:cat;align-self:stretch;font-size:calc(var(--u)*.24*var(--bs));max-width:calc(var(--w)*.24)}
+.s-strip .f-no{grid-area:no;align-self:stretch;font-size:calc(var(--u)*.28*var(--bs));max-width:calc(var(--w)*.18);justify-content:flex-end}
+.s-strip .f-title{grid-area:title;align-self:stretch;font-size:calc(var(--u)*.46*var(--ts))}
+.s-strip .f-sub{grid-area:sub;font-size:calc(var(--u)*.2*var(--bs));color:var(--ink-soft)}
+.s-strip .lb-foot .f{flex:none}
+.s-strip .lb-foot{grid-area:foot;display:flex;gap:calc(var(--u)*.22);justify-content:flex-end;font-size:calc(var(--u)*.2*var(--bs));color:var(--ink-soft);min-width:0;overflow:hidden}
+
+/* ---------- 형태: 세로쓰기 ---------- */
+.s-vert{--pad:calc(var(--u)*.14)}
+.s-vert .lb-in{display:flex;flex-direction:column;gap:calc(var(--u)*.12)}
+.s-vert .lb-head{flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.06)}
+.s-vert .lb-head .f{justify-content:center;max-width:100%}
+.s-vert .f-no{order:-1;font-size:calc(var(--u)*.34*var(--bs))}
+.s-vert .f-cat{font-size:calc(var(--u)*.26*var(--bs))}
+.s-vert .lb-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:row-reverse;justify-content:center;align-items:stretch;gap:calc(var(--u)*.07)}
+.s-vert .f-title{flex:0 1 auto;max-width:100%;justify-content:center;font-size:calc(var(--u)*.58*var(--ts))}
+.s-vert .f-sub{flex:none;justify-content:center;font-size:calc(var(--u)*.24*var(--bs));color:var(--ink-soft)}
+.s-vert .f-title .v,.s-vert .f-sub .v{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.05em;word-spacing:-.4em;max-height:100%;max-width:none;flex:none}
+.s-vert .lb-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.05);font-size:calc(var(--u)*.22*var(--bs))}
+.s-vert .lb-foot .f{justify-content:center;max-width:100%}
+
+/* =========================================================
+   01 클래식 오피스
+   ========================================================= */
+.t-classic{--ft:'Noto Serif KR','Nanum Myeongjo',serif;--tw:800}
+.t-classic .lb-head{background:var(--main);color:var(--paper);margin:calc(-1*var(--pt)) calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:calc(var(--u)*.04) var(--pr) calc(var(--u)*.04) var(--pl);box-shadow:inset 0 calc(-1*var(--line)*1.6) 0 var(--accent)}
+.t-classic .f-cat .v{font-weight:700;letter-spacing:.14em}
+.t-classic .f-no .v{font-family:'Oswald',var(--fb);font-weight:600;letter-spacing:.06em}
+.t-classic .f-no .v::before{content:'NO. ';font-size:.62em;opacity:.7;letter-spacing:.1em}
+.t-classic .f-sub .v{color:var(--accent-ink);font-weight:600}
+.t-classic .lb-foot{border-top:var(--line) solid var(--accent);padding-top:calc(var(--u)*.03);color:var(--ink-soft)}
+.t-classic .d1{left:0;right:0;bottom:0;height:calc(var(--u)*.03);background:var(--main)}
+.t-classic.s-wide:not(.has-head) .d2{left:0;right:0;top:0;height:calc(var(--u)*.05);background:var(--main)}
+.t-classic.s-vert .lb-head{padding:calc(var(--u)*.16) var(--pr)}
+.t-classic.s-vert .f-no .v::before{content:none}
+.t-classic.s-vert .lb-foot{border-top:var(--line) solid var(--accent);padding-top:calc(var(--u)*.1);width:100%}
+.t-classic.s-strip .f-cat{background:var(--main);color:var(--paper);margin:calc(-1*var(--pt)) 0 calc(-1*var(--pb)) calc(-1*var(--pl));padding:0 calc(var(--u)*.22) 0 var(--pl);box-shadow:inset calc(-1*var(--line)*2) 0 0 var(--accent)}
+.t-classic.s-strip .f-no .v{color:var(--main)}
+.t-classic.s-strip .f-no .v::before{content:none}
+.t-classic.s-strip .d1{height:calc(var(--u)*.06)}
+
+/* =========================================================
+   02 미니멀 라인
+   ========================================================= */
+.t-minimal{--tw:800}
+.t-minimal .d1{left:0;top:0;bottom:0;width:calc(var(--u)*.04);background:var(--accent)}
+.t-minimal.s-wide{--pl:calc(var(--u)*.16)}
+.t-minimal .f-cat .v{letter-spacing:.32em;font-weight:600;color:var(--ink-soft)}
+.t-minimal .f-no .v{font-weight:300;color:var(--accent);font-family:'Oswald',var(--fb)}
+.t-minimal.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-minimal.s-wide .f-sub{justify-content:flex-start}
+.t-minimal.s-wide .lb-foot{justify-content:flex-start;border-top:var(--line) solid var(--ink);padding-top:calc(var(--u)*.035)}
+.t-minimal.s-wide .lb-foot .f+.f{padding-left:calc(var(--u)*.1);border-left:var(--line) solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.t-minimal .d2{right:var(--pr);top:calc(var(--u)*.1);width:calc(var(--u)*.06);height:calc(var(--u)*.06);border-radius:50%;background:var(--accent);opacity:0}
+.t-minimal.s-strip{--pl:calc(var(--u)*.3)}
+.t-minimal.s-strip .d1{width:calc(var(--u)*.1)}
+.t-minimal.s-strip .f-cat{border-right:var(--line) solid var(--ink);padding-right:calc(var(--u)*.22)}
+.t-minimal.s-vert .d1{left:0;right:0;top:0;bottom:auto;width:auto;height:calc(var(--u)*.1)}
+.t-minimal.s-vert{--pt:calc(var(--u)*.3)}
+.t-minimal.s-vert .lb-foot{border-top:var(--line) solid var(--ink);padding-top:calc(var(--u)*.1);width:100%}
+
+/* =========================================================
+   03 볼드 블록
+   ========================================================= */
+.t-block{--ft:'Black Han Sans','Do Hyeon',sans-serif;--tw:400;background:var(--main);color:var(--paper)}
+.t-block::after{content:attr(data-no);position:absolute;right:-.04em;bottom:-.3em;font:700 calc(var(--u)*.95) 'Oswald','Bebas Neue',sans-serif;color:var(--paper);opacity:.1;line-height:1;letter-spacing:-.04em;pointer-events:none}
+.t-block .f-cat .v{background:var(--accent);color:var(--ink);padding:.12em .6em;border-radius:99em;font-weight:800}
+.t-block .f-no .v{font-family:'Oswald',var(--fb);font-weight:700;color:var(--accent)}
+.t-block .f-no .v::before{content:'#';opacity:.55;margin-right:.05em}
+.t-block .f-sub .v{color:color-mix(in srgb,var(--paper) 78%,var(--main))}
+.t-block .lb-foot{color:color-mix(in srgb,var(--paper) 85%,var(--main));border-top:var(--line) dashed color-mix(in srgb,var(--paper) 45%,var(--main));padding-top:calc(var(--u)*.035)}
+.t-block .lb-foot .cap{color:var(--accent);opacity:1}
+.t-block .d1{left:0;top:0;width:calc(var(--u)*.22);height:calc(var(--u)*.22);background:linear-gradient(135deg,var(--accent) 0 50%,transparent 50%);opacity:.95}
+.t-block.s-wide .lb-head{padding-left:calc(var(--u)*.06)}
+.t-block.s-vert::after{right:auto;left:50%;transform:translateX(-50%);bottom:-.2em;font-size:calc(var(--u)*.9)}
+.t-block.s-vert .lb-foot{border-top:var(--line) dashed color-mix(in srgb,var(--paper) 45%,var(--main));padding-top:calc(var(--u)*.1);width:100%}
+.t-block.s-strip::after{font-size:calc(var(--u)*1.2);bottom:-.35em}
+
+/* =========================================================
+   04 인덱스 탭
+   ========================================================= */
+.t-tab{--tw:800}
+.t-tab .d1{inset:calc(var(--u)*.05);border:calc(var(--u)*.014) solid var(--main);border-radius:calc(var(--u)*.06)}
+.t-tab.has-cat.s-wide .d1{top:calc(var(--u)*.1)}
+.t-tab.s-wide{--pt:calc(var(--u)*.05);--pl:calc(var(--u)*.13);--pr:calc(var(--u)*.13);--pb:calc(var(--u)*.12)}
+.t-tab.s-wide .lb-head{align-items:flex-start}
+.t-tab .f-cat .v{background:var(--main);color:var(--paper);padding:.2em .9em .25em;border-radius:.45em .45em 0 0;font-weight:700;letter-spacing:.06em}
+.t-tab.s-wide .f-no{align-self:flex-end}
+.t-tab .f-no .v{color:var(--main);font-weight:800;font-family:'Oswald',var(--fb)}
+.t-tab .f-sub .v{color:var(--main)}
+.t-tab .lb-foot .f{background:var(--main-soft);border-radius:99em;padding:.18em .75em}
+.t-tab .lb-foot .cap{color:var(--main);opacity:1}
+.t-tab.s-strip .d1{inset:calc(var(--u)*.08)}
+.t-tab.s-strip{--pad:calc(var(--u)*.2)}
+.t-tab.s-strip .f-cat{align-self:center}
+.t-tab.s-strip .f-cat .v{border-radius:.4em;padding:.15em .6em}
+.t-tab.s-strip .lb-foot .f{background:none;padding:0}
+.t-tab.s-vert .d1{inset:calc(var(--u)*.08)}
+.t-tab.s-vert{--pad:calc(var(--u)*.2)}
+.t-tab.s-vert .f-cat .v{border-radius:.35em;padding:.15em .4em}
+.t-tab.s-vert .lb-foot .f{padding:.15em .4em}
+
+/* =========================================================
+   05 장부 괘선
+   ========================================================= */
+.t-ledger{--ft:'Nanum Myeongjo','Noto Serif KR',serif;--tw:800;
+  background:var(--paper) repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--u)*.135 - .18mm),color-mix(in srgb,var(--main) 28%,var(--paper)) calc(var(--u)*.135 - .18mm),color-mix(in srgb,var(--main) 28%,var(--paper)) calc(var(--u)*.135))}
+.t-ledger .d1{top:0;bottom:0;left:calc(var(--u)*.2);width:max(.25mm,calc(var(--u)*.006));background:var(--accent)}
+.t-ledger .d2{top:0;bottom:0;left:calc(var(--u)*.2 + max(.6mm,calc(var(--u)*.016)));width:max(.25mm,calc(var(--u)*.006));background:var(--accent)}
+.t-ledger .d3{left:0;right:0;top:0;height:calc(var(--u)*.05);background:var(--main)}
+.t-ledger.s-wide{--pl:calc(var(--u)*.3);--pt:calc(var(--u)*.1)}
+.t-ledger .f-cat .v{color:var(--accent);font-weight:800;letter-spacing:.1em}
+.t-ledger .f-cat .v::before{content:'【'}.t-ledger .f-cat .v::after{content:'】'}
+.t-ledger .f-no .v{font-family:'Nanum Myeongjo',serif;font-weight:800;color:var(--main)}
+.t-ledger .f-no .v::before{content:'第 ';font-size:.7em}.t-ledger .f-no .v::after{content:' 號';font-size:.7em}
+.t-ledger.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-ledger.s-wide .f-sub{justify-content:flex-start;font-style:italic}
+.t-ledger.s-wide .lb-foot{justify-content:flex-start}
+.t-ledger .lb-foot .f{border-bottom:var(--line) dotted var(--ink-soft)}
+.t-ledger.s-strip{--pl:calc(var(--u)*.36)}
+.t-ledger.s-strip .d3{height:calc(var(--u)*.08)}
+.t-ledger.s-vert .d1{left:0;right:0;top:calc(var(--u)*.24);bottom:auto;width:auto;height:max(.25mm,calc(var(--u)*.012))}
+.t-ledger.s-vert .d2{left:0;right:0;top:calc(var(--u)*.24 + max(.6mm,calc(var(--u)*.03)));bottom:auto;width:auto;height:max(.25mm,calc(var(--u)*.012))}
+.t-ledger.s-vert{--pt:calc(var(--u)*.42)}
+.t-ledger.s-vert .f-no .v::before,.t-ledger.s-vert .f-no .v::after{content:none}
+
+/* =========================================================
+   06 공문서 표
+   ========================================================= */
+.t-official{--ft:'Noto Serif KR','Nanum Myeongjo',serif;--tw:700;--bd:var(--line) solid var(--main)}
+.t-official .d1{inset:calc(var(--u)*.04);border:calc(var(--u)*.022) double var(--main)}
+.t-official.s-wide{--pad:calc(var(--u)*.085)}
+.t-official.s-wide .lb-in{gap:0;border:var(--bd)}
+.t-official .f .cap{display:flex;align-items:center;justify-content:center;align-self:stretch;background:var(--main-soft);color:var(--main);font-weight:700;font-size:.82em;padding:0 .6em;min-width:3.6em;border-right:var(--bd);letter-spacing:.12em}
+.t-official.s-wide .lb-head{gap:0;border-bottom:var(--bd);align-items:stretch}
+.t-official.s-wide .lb-head .f{gap:.6em;padding-right:.6em}
+.t-official.s-wide .f-cat{flex:1 1 auto;max-width:none}
+.t-official.s-wide .f-no{flex:none;border-left:var(--bd);margin-left:0}
+.t-official.s-wide .lb-body{position:relative;padding:calc(var(--u)*.02) calc(var(--u)*.05) calc(var(--u)*.02) calc(var(--u)*.24)}
+.t-official.s-wide .lb-body .cap{display:none}
+.t-official.s-wide .lb-body::before{content:attr(data-cap);position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*.18);display:flex;align-items:center;justify-content:center;background:var(--main-soft);color:var(--main);border-right:var(--bd);font-weight:700;font-size:calc(var(--u)*.068*var(--bs));letter-spacing:.12em;writing-mode:vertical-rl;text-orientation:upright}
+.t-official.s-wide .lb-foot{gap:0;border-top:var(--bd);justify-content:stretch;align-items:stretch}
+.t-official.s-wide .lb-foot .f{flex:1 1 0;gap:.5em;padding-right:.4em}
+.t-official.s-wide .lb-foot .f+.f{border-left:var(--bd)}
+.t-official.s-wide .lb-foot .cap{opacity:1;font-size:.9em;min-width:3em}
+.t-official .f-no .v{font-weight:700}
+.t-official.s-strip{--pad:calc(var(--u)*.16)}
+.t-official.s-strip .f-cat{border:var(--bd);padding-right:.5em}
+.t-official.s-strip .f-cat .cap{min-width:0}
+.t-official.s-strip .f-no .v{border-bottom:var(--bd)}
+.t-official.s-strip .f .cap{display:none}
+.t-official.s-strip .f-cat{padding:0 .5em}
+.t-official.s-vert{--pad:calc(var(--u)*.16)}
+.t-official.s-vert .lb-in{border:var(--bd);gap:0}
+.t-official.s-vert .f .cap{display:none}
+.t-official.s-vert .lb-head{border-bottom:var(--bd);padding:calc(var(--u)*.1) 0;background:var(--main-soft);gap:calc(var(--u)*.05)}
+.t-official.s-vert .lb-body{padding:calc(var(--u)*.14) 0}
+.t-official.s-vert .lb-foot{border-top:var(--bd);padding:calc(var(--u)*.1) 0}
+
+/* =========================================================
+   07 사선 스트라이프
+   ========================================================= */
+.t-stripe{--tw:900;--sw:calc(var(--u)*.045)}
+.t-stripe .d1,.t-stripe .d2{left:0;right:0;background:repeating-linear-gradient(-45deg,var(--main) 0 var(--sw),var(--accent) var(--sw) calc(var(--sw)*2))}
+.t-stripe .d1{top:0;height:calc(var(--u)*.1)}
+.t-stripe .d2{bottom:0;height:calc(var(--u)*.035)}
+.t-stripe.s-wide{--pt:calc(var(--u)*.16);--pb:calc(var(--u)*.08)}
+.t-stripe .f-cat .v{font-weight:900;letter-spacing:.08em}
+.t-stripe .f-cat .v::before{content:'';display:inline-block;width:.55em;height:.55em;background:var(--accent);margin-right:.4em;vertical-align:.08em}
+.t-stripe .f-no .v{border:calc(var(--u)*.012) solid var(--main);padding:.05em .45em;font-weight:800;font-family:'Oswald',var(--fb)}
+.t-stripe.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-stripe.s-wide .f-sub{justify-content:flex-start}
+.t-stripe.s-wide .lb-foot{justify-content:flex-start;background:var(--main);color:var(--paper);margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:calc(var(--u)*.025) var(--pr) calc(var(--u)*.025) var(--pl)}
+.t-stripe.s-wide .lb-foot .cap{color:var(--accent);opacity:1}
+.t-stripe.s-strip .d1{top:0;bottom:0;left:0;right:auto;width:calc(var(--u)*.18);height:auto}
+.t-stripe.s-strip .d2{top:0;bottom:0;right:0;left:auto;width:calc(var(--u)*.06);height:auto}
+.t-stripe.s-strip{--pl:calc(var(--u)*.32);--pr:calc(var(--u)*.2)}
+.t-stripe.s-vert .d1{height:calc(var(--u)*.18)}
+.t-stripe.s-vert .d2{height:calc(var(--u)*.12)}
+.t-stripe.s-vert{--pt:calc(var(--u)*.3);--pb:calc(var(--u)*.24)}
+.t-stripe.s-vert .lb-foot{background:var(--main);color:var(--paper);margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:calc(var(--u)*.08) var(--pr);align-self:stretch}
+
+/* =========================================================
+   08 투톤 분할
+   ========================================================= */
+.t-split{--ft:'Gothic A1','Pretendard Variable',sans-serif;--tw:900;--pw:calc(var(--w)*.3)}
+.t-split.s-wide .d1{left:0;top:0;bottom:0;width:var(--pw);background:var(--main)}
+.t-split.s-wide .d2{left:var(--pw);top:0;bottom:0;width:calc(var(--u)*.025);background:var(--accent)}
+.t-split.s-wide .lb-in{padding-left:calc(var(--pw) + var(--u)*.02)}
+.t-split.s-wide .lb-head{position:absolute;left:calc(-1*var(--pl));top:calc(-1*var(--pt));bottom:calc(-1*var(--pb));width:var(--pw);flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.04);color:var(--paper);padding:var(--pad)}
+.t-split.s-wide .lb-head .f{max-width:100%;justify-content:center;margin:0}
+.t-split.s-wide .f-cat{font-size:calc(var(--u)*.09*var(--bs));order:2;border-top:var(--line) solid color-mix(in srgb,var(--paper) 55%,var(--main));padding-top:calc(var(--u)*.03)}
+.t-split.s-wide .f-no{font-size:calc(var(--u)*.34*var(--bs));order:1}
+.t-split .f-no .v{font-family:'Oswald','Bebas Neue',sans-serif;font-weight:700;line-height:1}
+.t-split .f-cat .v{font-weight:700;letter-spacing:.1em}
+.t-split.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-split.s-wide .f-sub{justify-content:flex-start;color:var(--accent-ink);font-weight:600}
+.t-split.s-wide .lb-foot{justify-content:flex-start;border-top:var(--line) solid var(--main-mid);padding-top:calc(var(--u)*.03)}
+.t-split.s-strip .f-cat{background:var(--main);color:var(--paper);margin:calc(-1*var(--pt)) 0 calc(-1*var(--pb)) calc(-1*var(--pl));padding:0 calc(var(--u)*.24) 0 var(--pl)}
+.t-split.s-strip .f-no{background:var(--accent);color:var(--paper);margin:calc(-1*var(--pt)) calc(-1*var(--pr)) calc(-1*var(--pb)) 0;padding:0 var(--pr) 0 calc(var(--u)*.24);justify-content:center}
+.t-split.s-vert .d1{left:0;right:0;top:0;height:calc(var(--h)*.2);background:var(--main)}
+.t-split.s-vert .d2{left:0;right:0;top:calc(var(--h)*.2);height:calc(var(--u)*.06);background:var(--accent)}
+.t-split.s-vert .lb-in{padding-top:calc(var(--h)*.2)}
+.t-split.s-vert .lb-head{position:absolute;left:calc(-1*var(--pl));right:calc(-1*var(--pr));top:calc(-1*var(--pt));height:calc(var(--h)*.2);justify-content:center;color:var(--paper);padding:var(--pad)}
+.t-split.s-vert .f-no{font-size:calc(var(--u)*.5*var(--bs))}
+
+/* =========================================================
+   09 빈티지 도장
+   ========================================================= */
+.t-stamp{--ft:'Song Myung','Gowun Batang',serif;--tw:400;--fb:'Gowun Batang','Noto Serif KR',serif}
+.t-stamp .d1{inset:calc(var(--u)*.05);border:calc(var(--u)*.012) dashed var(--main);border-radius:calc(var(--u)*.03)}
+.t-stamp .d2{inset:calc(var(--u)*.085);border:var(--line) solid color-mix(in srgb,var(--main) 35%,var(--paper))}
+.t-stamp.s-wide{--pad:calc(var(--u)*.14)}
+.t-stamp .f-cat .v{color:var(--main);font-weight:700;letter-spacing:.12em}
+.t-stamp .f-cat .v::before{content:'「'}.t-stamp .f-cat .v::after{content:'」'}
+.t-stamp .f-no{color:var(--main);justify-content:center;border:calc(var(--u)*.016) double var(--main);border-radius:50%;transform:rotate(-12deg);padding:0 .25em}
+.t-stamp .f-no .v{font-weight:700;font-family:'Gowun Batang',serif}
+.t-stamp.s-wide .f-no{position:absolute;right:0;top:0;width:calc(var(--u)*.36);height:calc(var(--u)*.36);margin:0;max-width:none;font-size:calc(var(--u)*.11*var(--bs));z-index:2;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.t-stamp.s-wide .lb-body{padding:0 calc(var(--u)*.34)}
+.t-stamp .f-sub .v::before{content:'— '}.t-stamp .f-sub .v::after{content:' —'}
+.t-stamp .lb-foot{border-top:var(--line) dotted var(--main);padding-top:calc(var(--u)*.035);color:var(--ink-soft)}
+.t-stamp.s-strip{--pad:calc(var(--u)*.18)}
+.t-stamp.s-strip .f-no{width:calc(var(--u)*.68);height:calc(var(--u)*.68);align-self:center;font-size:calc(var(--u)*.2*var(--bs))}
+.t-stamp.s-strip .d2{display:none}
+.t-stamp.s-vert{--pad:calc(var(--u)*.18)}
+.t-stamp.s-vert .f-no{width:calc(var(--u)*.66);height:calc(var(--u)*.66);font-size:calc(var(--u)*.2*var(--bs))}
+.t-stamp.s-vert .lb-foot{border-top:var(--line) dotted var(--main);padding-top:calc(var(--u)*.1);width:100%}
+.t-stamp.s-vert .f-sub .v::before,.t-stamp.s-vert .f-sub .v::after{content:none}
+
+/* =========================================================
+   10 블루프린트
+   ========================================================= */
+.t-blueprint{--ft:'IBM Plex Sans KR','Pretendard Variable',sans-serif;--tw:700;--gl:color-mix(in srgb,var(--paper) 13%,transparent);--gL:color-mix(in srgb,var(--paper) 24%,transparent);
+  background-color:var(--main);color:var(--paper);
+  background-image:linear-gradient(var(--gL) .2mm,transparent .2mm),linear-gradient(90deg,var(--gL) .2mm,transparent .2mm),linear-gradient(var(--gl) .12mm,transparent .12mm),linear-gradient(90deg,var(--gl) .12mm,transparent .12mm);
+  background-size:20mm 20mm,20mm 20mm,4mm 4mm,4mm 4mm;background-position:-.1mm -.1mm}
+.t-blueprint .d1{inset:calc(var(--u)*.05);border:var(--line) solid color-mix(in srgb,var(--paper) 70%,transparent)}
+.t-blueprint .d2,.t-blueprint .d3{width:calc(var(--u)*.1);height:calc(var(--u)*.1);border-color:var(--accent);border-style:solid;border-width:0}
+.t-blueprint .d2{left:calc(var(--u)*.03);top:calc(var(--u)*.03);border-top-width:calc(var(--line)*2);border-left-width:calc(var(--line)*2)}
+.t-blueprint .d3{right:calc(var(--u)*.03);bottom:calc(var(--u)*.03);border-bottom-width:calc(var(--line)*2);border-right-width:calc(var(--line)*2)}
+.t-blueprint.s-wide{--pad:calc(var(--u)*.12)}
+.t-blueprint .f-cat .v,.t-blueprint .f-no .v,.t-blueprint .lb-foot{font-family:'Space Mono','Nanum Gothic Coding',monospace}
+.t-blueprint .f-cat .v{color:var(--accent);letter-spacing:.06em}
+.t-blueprint .f-cat .v::before{content:'// '}
+.t-blueprint .f-no .v::before{content:'DWG-';opacity:.7}
+.t-blueprint .f-sub .v{color:color-mix(in srgb,var(--paper) 80%,var(--main))}
+.t-blueprint.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-blueprint.s-wide .f-title .v{border-bottom:var(--line) solid var(--accent);padding-bottom:.06em}
+.t-blueprint.s-wide .f-sub{justify-content:flex-start}
+.t-blueprint .lb-foot{color:color-mix(in srgb,var(--paper) 85%,var(--main));justify-content:flex-start}
+.t-blueprint .lb-foot .cap{color:var(--accent);opacity:1;text-transform:uppercase}
+.t-blueprint .lb-foot .f{border:var(--line) solid color-mix(in srgb,var(--paper) 45%,transparent);padding:.1em .5em}
+.t-blueprint.s-strip .f-cat .v::before{content:none}
+.t-blueprint.s-strip .lb-foot .f{border:none;padding:0}
+.t-blueprint.s-vert .f-no .v::before,.t-blueprint.s-vert .f-cat .v::before{content:none}
+.t-blueprint.s-vert .lb-foot .f{border:none;padding:0}
+.t-blueprint.s-vert .lb-foot{align-items:center}
+
+/* =========================================================
+   11 소프트 파스텔
+   ========================================================= */
+.t-pastel{--ft:'Jua','Do Hyeon',sans-serif;--tw:400;--fb:'Gowun Dodum','Pretendard Variable',sans-serif}
+.t-pastel .d1{inset:calc(var(--u)*.05);border-radius:calc(var(--u)*.12);background:var(--main-soft)}
+.t-pastel .d2{inset:calc(var(--u)*.085);border-radius:calc(var(--u)*.09);border:max(.25mm,calc(var(--u)*.01)) dashed var(--main)}
+.t-pastel .d3,.t-pastel .d4{width:calc(var(--u)*.07);height:calc(var(--u)*.07);border-radius:50%;background:var(--accent)}
+.t-pastel .d3{right:calc(var(--u)*.16);top:calc(var(--u)*.03)}
+.t-pastel .d4{left:calc(var(--u)*.16);bottom:calc(var(--u)*.03);background:var(--main)}
+.t-pastel.s-wide{--pad:calc(var(--u)*.15)}
+.t-pastel .f-cat .v{background:var(--main);color:var(--paper);padding:.15em .75em;border-radius:99em}
+.t-pastel .f-no .v{background:var(--paper);color:var(--main);border:max(.25mm,calc(var(--u)*.01)) solid var(--main);padding:.05em .55em;border-radius:99em;font-weight:700}
+.t-pastel .f-title .v{color:color-mix(in srgb,var(--main) 55%,var(--ink))}
+.t-pastel .lb-foot .f{background:var(--paper);border-radius:99em;padding:.12em .7em}
+.t-pastel .lb-foot .cap{color:var(--main);opacity:1}
+.t-pastel.s-strip{--pad:calc(var(--u)*.22)}
+.t-pastel.s-strip .d3,.t-pastel.s-strip .d4{display:none}
+.t-pastel.s-strip .lb-foot .f{background:none;padding:0}
+.t-pastel.s-vert{--pad:calc(var(--u)*.2)}
+.t-pastel.s-vert .d3{right:calc(var(--u)*.08);top:calc(var(--u)*.08)}
+.t-pastel.s-vert .d4{left:calc(var(--u)*.08);bottom:calc(var(--u)*.08)}
+.t-pastel.s-vert .f-cat .v,.t-pastel.s-vert .f-no .v{padding:.1em .4em}
+.t-pastel.s-vert .lb-foot .f{padding:.1em .4em}
+
+/* =========================================================
+   12 아카이브 크라프트
+   ========================================================= */
+.t-kraft{--ft:'Gowun Batang','Nanum Myeongjo',serif;--tw:700;--fb:'Nanum Gothic Coding','Space Mono',monospace;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) .18mm,transparent .3mm),radial-gradient(color-mix(in srgb,var(--paper) 60%,#fff) .2mm,transparent .35mm);background-size:2.3mm 2.3mm,3.1mm 3.1mm;background-position:0 0,1mm 1.4mm}
+.t-kraft .d1{right:calc(var(--u)*.08);bottom:calc(var(--u)*.08);width:calc(var(--u)*.55);height:calc(var(--u)*.13);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 .35mm,transparent .35mm .6mm,var(--ink) .6mm .75mm,transparent .75mm 1.2mm,var(--ink) 1.2mm 1.7mm,transparent 1.7mm 1.95mm,var(--ink) 1.95mm 2.1mm,transparent 2.1mm 2.6mm);opacity:.75}
+.t-kraft .d2{left:50%;top:calc(var(--u)*-.02);width:calc(var(--u)*.6);height:calc(var(--u)*.14);transform:translateX(-50%) rotate(-2.5deg);background:color-mix(in srgb,#fff 55%,var(--paper));opacity:.75;box-shadow:0 0 0 .1mm color-mix(in srgb,var(--ink) 10%,transparent)}
+.t-kraft::after{content:'ARCHIVE';position:absolute;right:calc(var(--u)*.1);bottom:calc(var(--u)*.27);font:700 calc(var(--u)*.075) 'Space Mono',monospace;letter-spacing:.2em;color:var(--accent);border:calc(var(--u)*.012) solid var(--accent);padding:.1em .4em;transform:rotate(8deg);opacity:.7}
+.t-kraft.s-wide{--pad:calc(var(--u)*.12);--pb:calc(var(--u)*.25)}
+.t-kraft .f-cat .v{text-decoration:underline;text-underline-offset:.2em;letter-spacing:.06em}
+.t-kraft .f-cat .v::before{content:'['}.t-kraft .f-cat .v::after{content:']'}
+.t-kraft .f-no .v::before{content:'No.'}
+.t-kraft.s-wide .f-title{justify-content:flex-start;text-align:left}
+.t-kraft.s-wide .f-sub{justify-content:flex-start}
+.t-kraft.s-wide .lb-foot{justify-content:flex-start;padding-right:calc(var(--u)*.82)}
+.t-kraft .lb-foot .cap::after{content:':'}
+.t-kraft.s-strip::after,.t-kraft.s-strip .d2{display:none}
+.t-kraft.s-strip .d1{height:calc(var(--u)*.22);width:calc(var(--u)*.42);bottom:calc(var(--u)*.08);right:calc(var(--u)*.1)}
+.t-kraft.s-strip{--pr:calc(var(--u)*.6)}
+.t-kraft.s-strip .f-cat .v::before,.t-kraft.s-strip .f-cat .v::after{content:none}
+.t-kraft.s-vert::after{display:none}
+.t-kraft.s-vert .d1{left:calc(var(--u)*.14);right:calc(var(--u)*.14);width:auto;height:calc(var(--u)*.35)}
+.t-kraft.s-vert .d2{width:calc(var(--u)*.9);height:calc(var(--u)*.25)}
+.t-kraft.s-vert{--pb:calc(var(--u)*.6);--pt:calc(var(--u)*.3)}
+.t-kraft.s-vert .f-no .v::before{content:none}
+.t-kraft.s-vert .lb-foot .cap{display:none}
+
+/* =========================================================
+   13 오너먼트 프레임
+   ========================================================= */
+.t-frame{--ft:'Nanum Myeongjo','Noto Serif KR',serif;--tw:800;--fb:'Noto Serif KR','Nanum Myeongjo',serif;--fi:calc(var(--u)*.05);--ds:calc(var(--u)*.06)}
+.t-frame .d1{inset:var(--fi);border:calc(var(--u)*.013) solid var(--main)}
+.t-frame .d2{inset:calc(var(--fi) + var(--u)*.03);border:var(--line) solid var(--accent)}
+.t-frame .d3,.t-frame .d4,.t-frame .d5,.t-frame .d6{width:var(--ds);height:var(--ds);background:var(--accent);transform:rotate(45deg);box-shadow:0 0 0 calc(var(--u)*.012) var(--paper),0 0 0 calc(var(--u)*.022) var(--main)}
+.t-frame .d3{left:calc(var(--fi) - var(--ds)/2);top:calc(var(--fi) - var(--ds)/2)}
+.t-frame .d4{right:calc(var(--fi) - var(--ds)/2);top:calc(var(--fi) - var(--ds)/2)}
+.t-frame .d5{left:calc(var(--fi) - var(--ds)/2);bottom:calc(var(--fi) - var(--ds)/2)}
+.t-frame .d6{right:calc(var(--fi) - var(--ds)/2);bottom:calc(var(--fi) - var(--ds)/2)}
+.t-frame.s-wide{--pad:calc(var(--u)*.15)}
+.t-frame.s-wide .lb-head{justify-content:center;gap:calc(var(--u)*.15)}
+.t-frame.s-wide .f-no{margin-left:0}
+.t-frame .f-cat .v{color:var(--main);letter-spacing:.3em;font-weight:700}
+.t-frame .f-cat .v::before{content:'◆ ';color:var(--accent);font-size:.7em;vertical-align:.1em}
+.t-frame .f-cat .v::after{content:' ◆';color:var(--accent);font-size:.7em;vertical-align:.1em}
+.t-frame .f-no .v{color:var(--accent-ink);font-style:italic;font-family:'Cormorant Garamond','Nanum Myeongjo',serif;font-weight:700}
+.t-frame .f-no .v::before{content:'№ '}
+.t-frame .f-title .v{color:var(--main)}
+.t-frame .lb-foot .f+.f::before{content:'·';margin-right:.6em;color:var(--accent);font-weight:900}
+.t-frame .lb-foot{gap:calc(var(--u)*.06);color:var(--ink-soft)}
+.t-frame .lb-foot .cap{display:none}
+.t-frame.s-strip{--fi:calc(var(--u)*.08);--ds:calc(var(--u)*.1);--pad:calc(var(--u)*.24)}
+.t-frame.s-strip .f-cat .v::before,.t-frame.s-strip .f-cat .v::after{content:none}
+.t-frame.s-vert{--fi:calc(var(--u)*.08);--ds:calc(var(--u)*.12);--pad:calc(var(--u)*.24)}
+.t-frame.s-vert .f-cat .v{letter-spacing:.05em}
+.t-frame.s-vert .f-cat .v::before,.t-frame.s-vert .f-cat .v::after,.t-frame.s-vert .f-no .v::before{content:none}
+.t-frame.s-vert .lb-foot .f+.f::before{content:none}
+
+/* =========================================================
+   14 그라데이션
+   ========================================================= */
+.t-gradient{--tw:900;--grad:linear-gradient(115deg,var(--main),color-mix(in srgb,var(--main) 45%,var(--accent)) 55%,var(--accent))}
+.t-gradient .d1{right:calc(var(--u)*-.3);bottom:calc(var(--u)*-.4);width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent),transparent 68%)}
+.t-gradient .lb-head{background:var(--grad);color:#fff;margin:calc(-1*var(--pt)) calc(-1*var(--pr)) 0 calc(-1*var(--pl));padding:calc(var(--u)*.045) var(--pr) calc(var(--u)*.045) var(--pl)}
+.t-gradient.s-wide:not(.has-head) .d2{left:0;right:0;top:0;height:calc(var(--u)*.06);background:var(--grad)}
+.t-gradient .f-cat .v{font-weight:800;letter-spacing:.08em}
+.t-gradient .f-no .v{font-weight:800;background:color-mix(in srgb,#fff 25%,transparent);padding:.05em .5em;border-radius:99em}
+.t-gradient .f-title .v{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em}
+.t-gradient .f-sub .v{color:var(--main);font-weight:600}
+.t-gradient .lb-foot{gap:calc(var(--u)*.05)}
+.t-gradient .lb-foot .f{background:var(--main-soft);border-radius:99em;padding:.15em .7em}
+.t-gradient .lb-foot .cap{color:var(--main);opacity:1}
+.t-gradient.s-strip .f-cat{background:var(--grad);color:#fff;margin:calc(-1*var(--pt)) 0 calc(-1*var(--pb)) calc(-1*var(--pl));padding:0 calc(var(--u)*.24) 0 var(--pl)}
+.t-gradient.s-strip .f-no .v{background:var(--main-soft);color:var(--main)}
+.t-gradient.s-strip .lb-foot .f{background:none;padding:0}
+.t-gradient.s-vert .lb-head{padding:calc(var(--u)*.18) calc(var(--u)*.08)}
+.t-gradient.s-vert .lb-foot .f{padding:.1em .4em}
+
+/* =========================================================
+   15 스위스 넘버
+   ========================================================= */
+.t-swiss{--tw:900;--ft:'Pretendard Variable','Gothic A1',sans-serif}
+.t-swiss .d1{left:0;right:0;top:0;height:calc(var(--u)*.05);background:var(--ink)}
+.t-swiss .d2{right:var(--pr);top:calc(var(--u)*.11);width:calc(var(--u)*.08);height:calc(var(--u)*.08);background:var(--accent)}
+.t-swiss .f-no .v{font-family:'Bebas Neue','Oswald',sans-serif;font-weight:400;line-height:.82;color:var(--main);letter-spacing:-.01em}
+.t-swiss.s-wide{--pt:calc(var(--u)*.12);--nw:calc(var(--u)*.7)}
+.t-swiss.s-wide.has-no .lb-in{padding-left:calc(var(--nw) + var(--u)*.06)}
+.t-swiss.s-wide .f-no{position:absolute;left:0;top:0;bottom:0;width:var(--nw);max-width:none;margin:0;align-items:flex-end;justify-content:flex-start;font-size:calc(var(--u)*.62*var(--bs));border-right:calc(var(--u)*.02) solid var(--ink)}
+.t-swiss.s-wide .lb-head{border-top:0;padding-right:calc(var(--u)*.12)}
+.t-swiss .f-cat .v{font-weight:800;letter-spacing:.04em}
+.t-swiss.s-wide .f-title{justify-content:flex-start;text-align:left;align-items:flex-end}
+.t-swiss.s-wide .f-title .v{line-height:1.02}
+.t-swiss.s-wide .f-sub{justify-content:flex-start}
+.t-swiss.s-wide .lb-foot{justify-content:flex-start;border-top:calc(var(--u)*.02) solid var(--ink);padding-top:calc(var(--u)*.035)}
+.t-swiss .lb-foot .cap{font-weight:800;opacity:1;color:var(--accent)}
+.t-swiss.s-strip .d1{left:0;top:0;bottom:0;right:auto;width:calc(var(--u)*.08);height:auto}
+.t-swiss.s-strip .d2{display:none}
+.t-swiss.s-strip{--pl:calc(var(--u)*.3)}
+.t-swiss.s-strip .f-no{font-size:calc(var(--u)*.7*var(--bs));order:-1}
+.t-swiss.s-strip .lb-in{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"no cat title title" "no cat sub foot"}
+.t-swiss.s-strip .f-cat{border-left:calc(var(--u)*.04) solid var(--ink);padding-left:calc(var(--u)*.18)}
+.t-swiss.s-vert .d1{height:calc(var(--u)*.12)}
+.t-swiss.s-vert .d2{top:auto;bottom:calc(var(--u)*.12);right:auto;left:50%;transform:translateX(-50%);width:calc(var(--u)*.2);height:calc(var(--u)*.2)}
+.t-swiss.s-vert{--pt:calc(var(--u)*.26);--pb:calc(var(--u)*.45)}
+.t-swiss.s-vert .f-no{font-size:calc(var(--u)*.78*var(--bs))}
+.t-swiss.s-vert .lb-head{border-bottom:calc(var(--u)*.04) solid var(--ink);padding-bottom:calc(var(--u)*.1);width:100%}
+.t-swiss.s-vert .lb-head{align-self:stretch}

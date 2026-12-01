@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="하드종이 파일철·클리어화일·L홀더 제목 라벨을 A4에 최적 배치해 인쇄하는 웹앱">
+<title>파일철 라벨 스튜디오</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%231f3a5f'/%3E%3Crect x='9' y='8' width='14' height='6' rx='1' fill='%23c9a227'/%3E%3Crect x='9' y='17' width='3' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Song+Myung&family=Hahmlet:wght@400;700;900&family=Gothic+A1:wght@400;700;800;900&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+<div id="app">
+  <!-- ============ 사이드 패널 ============ -->
+  <aside id="side" class="ui">
+    <header class="brand">
+      <svg viewBox="0 0 40 40" class="brand-mark" aria-hidden="true">
+        <rect x="7" y="4" width="26" height="32" rx="3.5" fill="#1f3a5f"/>
+        <rect x="7" y="4" width="6" height="32" rx="2" fill="#16304f"/>
+        <rect x="16" y="10" width="13" height="7" rx="1.2" fill="#c9a227"/>
+        <rect x="8.6" y="12" width="2.8" height="16" rx=".8" fill="#f4efe4"/>
+        <path d="M16 21h13M16 25h9" stroke="#f4efe4" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-txt"><b>파일철 라벨 스튜디오</b><small>File Label Studio · A4 재단 라벨</small></div>
+    </header>
+
+    <div class="profile-bar" id="profileBar"></div>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="sets" class="on">내용</button>
+      <button data-tab="design">디자인</button>
+      <button data-tab="spec">규격·배치</button>
+      <button data-tab="file">파일</button>
+    </nav>
+
+    <div class="panes">
+      <!-- 내용 -->
+      <section class="pane on" id="pane-sets">
+        <div class="card count-card">
+          <div class="count-ctl">
+            <span class="k">세트 수</span>
+            <button class="ic" id="cntMinus" title="세트 줄이기">−</button>
+            <input id="cntInput" type="number" min="1" max="999" inputmode="numeric">
+            <button class="ic" id="cntPlus" title="세트 늘리기">+</button>
+          </div>
+          <button id="fillPage" class="btn sm ghost" title="마지막 장 빈 칸까지 세트를 채웁니다">장 꽉 채우기</button>
+          <p class="hint" id="capHint"></p>
+        </div>
+
+        <div class="actions" id="setActions">
+          <button data-act="add" title="새 세트 추가">＋ 추가</button>
+          <button data-act="dup" title="복제 (Ctrl+D)">복제</button>
+          <button data-act="copy" title="복사 (Ctrl+C)">복사</button>
+          <button data-act="paste" title="선택한 세트에 덮어쓰기 (Ctrl+V)">붙여넣기</button>
+          <button data-act="pasteNew" title="새 세트로 추가 (Ctrl+Shift+V)">추가 붙여넣기</button>
+          <button data-act="del" class="danger" title="삭제 (Delete)">삭제</button>
+        </div>
+        <div class="selbar">
+          <label class="chk"><input type="checkbox" id="selAll"> 전체 선택</label>
+          <span id="selInfo" class="muted"></span>
+        </div>
+
+        <details class="card fold" id="batchBox">
+          <summary>일괄 적용 <small>모든/선택 세트에 한 번에</small></summary>
+          <div id="batchFields" class="batch-fields"></div>
+          <div class="row wrap">
+            <label class="chk"><input type="radio" name="bTarget" value="all" checked> 전체 세트</label>
+            <label class="chk"><input type="radio" name="bTarget" value="sel"> 선택한 세트</label>
+            <label class="inline">시작 번호 <input type="number" id="bStart" value="1" class="w60"></label>
+          </div>
+          <p class="hint"><code>{n}</code> 순번 · <code>{nn}</code> 두 자리(01) · <code>{nnn}</code> 세 자리(001) — 예: 번호 칸에 <code>{nn}</code></p>
+          <button class="btn primary block" id="batchApply">체크한 항목 적용</button>
+        </details>
+
+        <details class="card fold" id="pasteBox">
+          <summary>엑셀·표 붙여넣기 <small>여러 줄을 한 번에</small></summary>
+          <textarea id="tsvInput" rows="5" placeholder="엑셀에서 여러 칸을 복사해 여기에 붙여넣으세요.&#10;한 줄 = 한 세트"></textarea>
+          <div id="tsvMap" class="tsv-map"></div>
+          <div class="row wrap">
+            <label class="chk"><input type="checkbox" id="tsvHeader"> 첫 줄은 머리글</label>
+          </div>
+          <div class="row wrap">
+            <label class="chk"><input type="radio" name="tsvMode" value="append" checked> 새 세트로 추가</label>
+            <label class="chk"><input type="radio" name="tsvMode" value="over"> 선택 세트부터 덮어쓰기</label>
+            <label class="chk"><input type="radio" name="tsvMode" value="replace"> 전체 교체</label>
+          </div>
+          <button class="btn primary block" id="tsvApply">가져오기</button>
+        </details>
+
+        <div id="setList" class="set-list"></div>
+      </section>
+
+      <!-- 디자인 -->
+      <section class="pane" id="pane-design">
+        <div class="card">
+          <h3>템플릿 <small>15종 · 모든 용품 공용</small></h3>
+          <div id="tplGrid" class="tpl-grid"></div>
+        </div>
+        <div class="card">
+          <h3>컬러</h3>
+          <div id="palGrid" class="pal-grid"></div>
+          <div class="color-row">
+            <label><input type="color" data-color="main"><span>메인</span></label>
+            <label><input type="color" data-color="accent"><span>포인트</span></label>
+            <label><input type="color" data-color="paper"><span>바탕</span></label>
+            <label><input type="color" data-color="ink"><span>글자</span></label>
+          </div>
+          <div class="row wrap">
+            <label class="chk"><input type="checkbox" data-bind="design.keepColors"> 템플릿을 바꿔도 컬러 유지</label>
+            <button class="btn sm ghost" id="tplColors">템플릿 기본 컬러</button>
+          </div>
+          <p class="hint">세트마다 다른 메인 컬러는 [내용] 탭 각 세트의 「개별 색」에서 지정해요. (분류별 색 구분용)</p>
+        </div>
+        <div class="card">
+          <h3>글꼴</h3>
+          <label class="field"><span class="fl">제목 글꼴 </span><select id="fontTitle" data-bind="design.fontTitle"></select></label>
+          <label class="field"><span class="fl">본문 글꼴 </span><select id="fontBody" data-bind="design.fontBody"></select></label>
+          <div class="row wrap">
+            <button class="btn sm" id="loadLocalFonts">내 컴퓨터 글꼴 불러오기</button>
+            <label class="btn sm ghost">글꼴 파일 추가<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" multiple hidden></label>
+          </div>
+          <div class="row">
+            <input type="text" id="fontName" placeholder="설치된 글꼴 이름 직접 입력 (예: 맑은 고딕)">
+            <button class="btn sm" id="fontNameAdd">추가</button>
+          </div>
+          <p class="hint">「내 컴퓨터 글꼴 불러오기」는 Chrome·Edge에서 동작해요. 다른 브라우저는 이름을 직접 입력하세요.</p>
+          <label class="field"><span class="fl">제목 굵기 </span>
+            <select data-bind="design.titleWeight">
+              <option value="">템플릿 기본</option><option value="400">보통 400</option><option value="500">중간 500</option>
+              <option value="700">굵게 700</option><option value="800">더 굵게 800</option><option value="900">가장 굵게 900</option>
+            </select>
+          </label>
+          <label class="field"><span class="fl">제목 최대 크기 <output data-out="design.titleScale"></output></span>
+            <input type="range" min="50" max="140" step="5" data-bind="design.titleScale"></label>
+          <label class="field"><span class="fl">본문 크기 <output data-out="design.bodyScale"></output></span>
+            <input type="range" min="60" max="150" step="5" data-bind="design.bodyScale"></label>
+          <p class="hint">제목은 칸에 맞게 자동으로 줄어들어요. 「최대 크기」는 짧은 제목일 때의 크기예요.</p>
+        </div>
+      </section>
+
+      <!-- 규격·배치 -->
+      <section class="pane" id="pane-spec">
+        <div class="card">
+          <h3>라벨 구역 규격 <small>단위 mm</small></h3>
+          <div class="row">
+            <select id="sizePreset"></select>
+            <button class="btn sm" id="presetSave" title="현재 3구역 규격을 내 규격으로 저장">저장</button>
+            <button class="btn sm ghost" id="presetDel" title="선택한 내 규격 삭제">삭제</button>
+          </div>
+          <p class="hint warn">기본 치수는 시작값이에요. <b>실제 파일철·클리어화일·L홀더에서 붙일 칸을 자로 재서</b> 입력한 뒤 「저장」해 두면 다음부터 바로 불러올 수 있어요.</p>
+          <div id="secEditors"></div>
+        </div>
+        <div class="card">
+          <h3>A4 배치</h3>
+          <div class="grid2">
+            <label class="field"><span class="fl">용지 여백 <span class="unit">mm</span></span><input type="number" min="0" max="30" step="0.5" data-bind="layout.margin"></label>
+            <label class="field"><span class="fl">라벨 간격 <span class="unit">mm</span></span><input type="number" min="0" max="20" step="0.5" data-bind="layout.gap"></label>
+          </div>
+          <label class="field"><span class="fl">배치 방향 </span>
+            <select data-bind="layout.flow">
+              <option value="auto">자동 (가장 많이 · 재단 쉬운 쪽)</option>
+              <option value="rows">가로줄 우선</option>
+              <option value="cols">세로줄 우선</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" data-bind="layout.allowRotate"> 라벨 90° 회전 허용 (더 많이 들어감)</label>
+          <label class="chk"><input type="checkbox" data-bind="layout.sameAll"> 모든 장 같은 배치 (여러 장 겹쳐서 한 번에 재단)</label>
+          <label class="chk"><input type="checkbox" data-bind="layout.center"> 용지 가운데 정렬</label>
+          <p class="hint">간격 0mm면 라벨끼리 맞닿아 칼질 한 번으로 양쪽이 같이 잘려요.</p>
+          <div class="layout-stat" id="layoutStat"></div>
+        </div>
+        <div class="card">
+          <h3>재단 표시</h3>
+          <label class="chk"><input type="checkbox" data-bind="layout.crop"> 재단 표시선 (용지 여백 쪽 짧은 눈금)</label>
+          <label class="chk"><input type="checkbox" data-bind="layout.guides"> 재단 안내선 (라벨 경계 점선)</label>
+        </div>
+        <div class="card">
+          <h3>인쇄 배율 보정</h3>
+          <div class="grid2">
+            <label class="field"><span class="fl">가로 <span class="unit">%</span></span><input type="number" min="90" max="110" step="0.05" data-bind="layout.calibX"></label>
+            <label class="field"><span class="fl">세로 <span class="unit">%</span></span><input type="number" min="90" max="110" step="0.05" data-bind="layout.calibY"></label>
+          </div>
+          <div class="row wrap">
+            <button class="btn sm" id="calibPrint">측정용 테스트 인쇄</button>
+            <button class="btn sm ghost" id="calibMeasure">측정값 입력</button>
+            <button class="btn sm ghost" id="calibReset">100%로</button>
+          </div>
+          <p class="hint">프린터마다 미세하게 줄거나 늘어요. 테스트 인쇄의 150mm·250mm 선을 자로 재서 입력하면 자동 보정돼요.</p>
+        </div>
+      </section>
+
+      <!-- 파일 -->
+      <section class="pane" id="pane-file">
+        <div class="card">
+          <h3>프로젝트</h3>
+          <p class="hint">작업 내용은 이 브라우저에 자동 저장돼요. 다른 PC로 옮길 땐 파일로 저장하세요.</p>
+          <div class="row wrap">
+            <button class="btn sm" id="projExport">파일로 저장 (.json)</button>
+            <label class="btn sm ghost">불러오기<input type="file" id="projImport" accept=".json,application/json" hidden></label>
+            <button class="btn sm danger" id="projNew">새로 만들기</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>항목 이름</h3>
+          <p class="hint">편집 화면과 「공문서 표」 같은 템플릿의 항목명에 쓰여요.</p>
+          <div id="capEditors" class="grid2"></div>
+        </div>
+        <div class="card">
+          <h3>단축키</h3>
+          <ul class="keys">
+            <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> 실행취소 / 다시실행</li>
+            <li><kbd>Ctrl</kbd>+<kbd>C</kbd> 선택 세트 복사</li>
+            <li><kbd>Ctrl</kbd>+<kbd>V</kbd> 선택 세트에 덮어쓰기 (선택 없으면 추가)</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> 새 세트로 붙여넣기</li>
+            <li><kbd>Ctrl</kbd>+<kbd>D</kbd> 복제 · <kbd>Delete</kbd> 삭제 · <kbd>Ctrl</kbd>+<kbd>A</kbd> 전체 선택</li>
+            <li><kbd>Ctrl</kbd>+<kbd>P</kbd> 인쇄 · 미리보기 라벨 클릭 = 해당 세트 편집</li>
+            <li>엑셀 표를 복사한 채로 빈 곳에서 <kbd>Ctrl</kbd>+<kbd>V</kbd> → 새 세트로 추가</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>인쇄 체크리스트</h3>
+          <ul class="keys">
+            <li>용지: <b>A4 · 세로</b></li>
+            <li>배율: <b>기본값(100%)</b> — 「페이지에 맞춤」 끄기</li>
+            <li>여백: <b>없음</b> (또는 기본값)</li>
+            <li>옵션: <b>배경 그래픽</b> 켜기</li>
+            <li>PDF로 저장하려면 대상에서 「PDF로 저장」</li>
+          </ul>
+          <p class="muted tiny" id="verInfo"></p>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ============ 미리보기 ============ -->
+  <main id="main">
+    <div class="toolbar ui">
+      <div class="tb-group">
+        <button class="ic" id="undoBtn" title="실행취소 (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button class="ic" id="redoBtn" title="다시실행 (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      </div>
+      <div class="tb-group zoom">
+        <button class="ic" id="zoomOut" title="축소">−</button>
+        <span id="zoomVal">70%</span>
+        <button class="ic" id="zoomIn" title="확대">+</button>
+        <button class="btn sm ghost" id="zoomFit">맞춤</button>
+      </div>
+      <div class="tb-info" id="info"></div>
+      <button class="btn primary" id="printBtn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>인쇄 / PDF</button>
+    </div>
+    <div id="stage"><div id="scaler"><div id="pages"></div></div></div>
+  </main>
+</div>
+
+<!-- 보정용 테스트 페이지 -->
+<div id="calibPage" class="calib-page" aria-hidden="true">
+  <div class="cp-title">인쇄 배율 측정 페이지 — 배율 100%로 인쇄 후 자로 재 주세요</div>
+  <div class="cp-h"><span>가로 150 mm</span></div>
+  <div class="cp-v"><span>세로 250 mm</span></div>
+</div>
+
+<div id="modal" class="modal ui" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="toast" class="toast ui" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
