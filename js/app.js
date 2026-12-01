@@ -13,7 +13,14 @@
 
   /* ================= 상태 ================= */
   const profileById = id => F.PROFILES.find(p => p.id === id) || F.PROFILES[0];
-  function blankSet(o) { return Object.assign({ id: uid(), cat: '', title: '', sub: '', year: '', dept: '', no: '', note: '', company: '', color: null }, o || {}); }
+  function blankSet(o) {
+    const s = Object.assign({ id: uid(), cat: '', title: '', sub: '', year: '', dept: '', no: '', note: '', company: '', color: null, titles: {} }, o || {});
+    s.titles = Object.assign({}, s.titles || {});
+    return s;
+  }
+  /* 조각별 제목: 비어 있으면 공통 제목 */
+  const titleFor = (set, kind) => (set.titles && set.titles[kind] && String(set.titles[kind]).trim()) ? set.titles[kind] : set.title;
+  const pieceCount = s => s.titles ? Object.keys(s.titles).filter(k => s.titles[k] && String(s.titles[k]).trim() && F.KINDS.includes(k)).length : 0;
   function defaultProject() {
     const t = F.TEMPLATES.find(x => x.id === 'lucid') || F.TEMPLATES[0];
     return {
@@ -104,7 +111,7 @@
   let rq = 0;
   function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderPages(); }); }
   function labelKey(set, kind, dk) {
-    return JSON.stringify([set.cat, set.title, set.sub, set.year, set.dept, set.no, set.note, set.company, set.color, kind, P.sections[kind]]) + dk;
+    return JSON.stringify([set.cat, titleFor(set, kind), set.sub, set.year, set.dept, set.no, set.note, set.company, set.color, kind, P.sections[kind]]) + dk;
   }
   function renderPages() {
     const lay = getLayout();
@@ -133,7 +140,10 @@
         if (set.id === UI.active) slot.classList.add('act');
         const key = labelKey(set, sl.kind, dk);
         let node = take(key);
-        if (!node) { node = F.buildLabel(set, P.sections[sl.kind], P.design, P.captions); fresh.push(node); }
+        if (!node) {
+          const eff = titleFor(set, sl.kind) === set.title ? set : Object.assign({}, set, { title: titleFor(set, sl.kind) });
+          node = F.buildLabel(eff, P.sections[sl.kind], P.design, P.captions); fresh.push(node);
+        }
         put(key, node);
         if (sl.rot) { node.style.left = sl.w + 'mm'; node.style.top = '0'; node.style.transformOrigin = '0 0'; node.style.transform = 'rotate(90deg)'; }
         else { node.style.left = '0'; node.style.top = '0'; node.style.transform = ''; }
@@ -201,13 +211,24 @@
     P.profSecs[P.profile] = clone(P.sections);
     P.profile = b.dataset.prof;
     P.sections = P.profSecs[P.profile] ? normalize({ profile: P.profile, sections: P.profSecs[P.profile] }).sections : clone(profileById(P.profile).sections);
-    renderProfiles(); renderSecEditors(); renderPresets(); scheduleRender(); commit();
+    secChanged(true); renderPresets(); commit();
     toast(`${profileById(P.profile).name} 규격으로 바꿨어요`);
   });
 
   /* ================= 세트 목록 ================= */
   const capOf = k => P.captions[k] || F.DEFAULT_CAPTIONS[k];
-  function summary(s) { return `${s.cat ? `<em>${esc(s.cat)}</em>` : ''}${esc((s.title || '').replace(/\n/g, ' ') || '(제목 없음)')}`; }
+  function summary(s) {
+    const pc = pieceCount(s);
+    return `<span class="st">${s.cat ? `<em>${esc(s.cat)}</em>` : ''}${esc((s.title || '').replace(/\n/g, ' ') || '(제목 없음)')}</span>${pc ? `<i class="si-pc" title="조각별 제목 ${pc}개">조각별 ${pc}</i>` : ''}`;
+  }
+  function piecesHTML(s) {
+    const kinds = F.KINDS.filter(k => P.sections[k] && P.sections[k].enabled);
+    if (kinds.length < 2) return '';
+    const pc = pieceCount(s);
+    return `<details class="si-pieces full"${pc ? ' open' : ''}><summary>조각별 제목 <small>${pc ? `${pc}개 따로 지정` : '비우면 공통 제목'}</small></summary>` +
+      kinds.map(k => `<label class="sp-row"><span class="sp-badge">${F.KINDS.indexOf(k) + 1}</span><span class="sp-name">${esc(P.sections[k].name)}</span><textarea data-t="${k}" rows="1" placeholder="${esc((s.title || '공통 제목').replace(/\n/g, ' '))}">${esc((s.titles && s.titles[k]) || '')}</textarea></label>`).join('') +
+      `</details>`;
+  }
   function setItemHTML(s, i) {
     const inp = (k, full) => {
       const f = F.FIELDS.find(x => x.key === k);
@@ -228,7 +249,7 @@
         </span>
       </div>
       <div class="si-body">
-        ${inp('cat')}${inp('no')}${inp('title', 1)}${inp('sub', 1)}${inp('year')}${inp('dept')}${inp('note')}${inp('company')}
+        ${inp('cat')}${inp('no')}${inp('title', 1)}${piecesHTML(s)}${inp('sub', 1)}${inp('year')}${inp('dept')}${inp('note')}${inp('company')}
         <label class="si-color"><input type="checkbox" data-coloron${s.color ? ' checked' : ''}> 개별 메인 색 <input type="color" data-color-set value="${esc(s.color || P.design.colors.main)}"></label>
       </div></div>`;
   }
@@ -266,6 +287,13 @@
     if (e.target.dataset.f) {
       s[e.target.dataset.f] = e.target.value;
       $('.si-title', item).innerHTML = summary(s);
+      if (e.target.dataset.f === 'title') $$('[data-t]', item).forEach(t => { t.placeholder = (s.title || '공통 제목').replace(/\n/g, ' '); });
+    } else if (e.target.dataset.t) {
+      s.titles = s.titles || {};
+      if (e.target.value.trim()) s.titles[e.target.dataset.t] = e.target.value; else delete s.titles[e.target.dataset.t];
+      $('.si-title', item).innerHTML = summary(s);
+      const pc = pieceCount(s), sm = $('.si-pieces summary small', item);
+      if (sm) sm.textContent = pc ? `${pc}개 따로 지정` : '비우면 공통 제목';
     } else if (e.target.hasAttribute('data-color-set')) {
       s.color = e.target.value; $('[data-coloron]', item).checked = true;
       $('.si-dot', item).style.background = s.color;
@@ -337,7 +365,7 @@
     if (!P.sets.some(s => s.id === UI.active)) UI.active = null;
     structural(); toast(`${ids.length}개 세트를 삭제했어요 · Ctrl+Z로 되돌리기`);
   }
-  const contentOf = s => { const o = {}; ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note', 'company', 'color'].forEach(k => o[k] = s[k]); return o; };
+  const contentOf = s => { const o = {}; ['cat', 'title', 'sub', 'year', 'dept', 'no', 'note', 'company', 'color'].forEach(k => o[k] = s[k]); o.titles = Object.assign({}, s.titles || {}); return o; };
 
   async function copySets() {
     const ids = targets(); if (!ids.length) { toast('복사할 세트를 선택하거나 펼쳐 주세요'); return; }
@@ -400,7 +428,9 @@
 
   /* ---- 일괄 적용 ---- */
   function renderBatch() {
-    $('#batchFields').innerHTML = F.FIELDS.map(f => `<input type="checkbox" data-bchk="${f.key}"><span>${esc(capOf(f.key))}</span><input type="text" data-bval="${f.key}" placeholder="${esc(f.ph)}">`).join('') +
+    const kinds = F.KINDS.filter(k => P.sections[k] && P.sections[k].enabled);
+    const pieceRows = kinds.length < 2 ? '' : kinds.map(k => `<input type="checkbox" data-bchk="title@${k}"><span class="bp">${esc(capOf('title'))}·${F.KINDS.indexOf(k) + 1}</span><input type="text" data-bval="title@${k}" placeholder="${esc(P.sections[k].name)} 제목 (비우면 공통)">`).join('');
+    $('#batchFields').innerHTML = F.FIELDS.map(f => `<input type="checkbox" data-bchk="${f.key}"><span>${esc(capOf(f.key))}</span><input type="text" data-bval="${f.key}" placeholder="${esc(f.ph)}">` + (f.key === 'title' ? pieceRows : '')).join('') +
       `<input type="checkbox" data-bchk="color"><span>메인 색</span><span class="row" style="margin:0"><input type="color" data-bval="color" value="${esc(P.design.colors.main)}"><label class="chk" style="margin:0"><input type="checkbox" id="bColorClear"> 개별 색 해제</label></span>`;
   }
   $('#batchFields').addEventListener('input', e => {
@@ -418,6 +448,11 @@
       const s = P.sets[idxOf(id)];
       keys.forEach(k => {
         if (k === 'color') s.color = $('#bColorClear').checked ? null : $('[data-bval=color]').value;
+        else if (k.includes('@')) {
+          const kind = k.split('@')[1], v = tok($(`[data-bval="${k}"]`).value, start + i);
+          s.titles = s.titles || {};
+          if (v.trim()) s.titles[kind] = v; else delete s.titles[kind];
+        }
         else s[k] = tok($(`[data-bval="${k}"]`).value, start + i);
       });
     });
@@ -449,18 +484,31 @@
     let html = '';
     for (let i = 0; i < cols; i++) {
       const def = prev[i] != null ? prev[i] : (cols === 1 ? 'title' : (TSV_ORDER[i] || ''));
-      html += `<label>${i + 1}열<select>${['', ...TSV_ORDER].map(k => `<option value="${k}"${k === def ? ' selected' : ''}>${k ? esc(capOf(k)) : '무시'}</option>`).join('')}</select></label>`;
+      const pk = F.KINDS.filter(k => P.sections[k] && P.sections[k].enabled).map(k => 'title@' + k);
+      const optName = k => !k ? '무시' : k.includes('@') ? `${capOf('title')}·${F.KINDS.indexOf(k.split('@')[1]) + 1} ${P.sections[k.split('@')[1]].name}` : capOf(k);
+      html += `<label>${i + 1}열<select>${['', ...TSV_ORDER, ...(pk.length > 1 ? pk : [])].map(k => `<option value="${k}"${k === def ? ' selected' : ''}>${esc(optName(k))}</option>`).join('')}</select></label>`;
     }
     $('#tsvMap').innerHTML = cols ? html + `<span class="hint" style="align-self:flex-end;margin:0 0 4px">${rows.length}줄 감지</span>` : '';
   }
   $('#tsvInput').addEventListener('input', renderTsvMap);
   function importRows(rows, map, mode) {
-    const data = rows.map(r => { const o = {}; map.forEach((k, i) => { if (k) o[k] = (r[i] || '').trim(); }); return o; });
+    const data = rows.map(r => {
+      const o = { titles: {} };
+      map.forEach((k, i) => {
+        if (!k) return; const v = (r[i] || '').trim();
+        if (k.includes('@')) { if (v) o.titles[k.split('@')[1]] = v; } else o[k] = v;
+      });
+      return o;
+    });
     if (!data.length) { toast('가져올 줄이 없어요'); return; }
     if (mode === 'replace') { P.sets = data.map(d => blankSet(d)); UI.sel.clear(); UI.active = null; }
     else if (mode === 'over') {
       const ids = targets(); let i0 = ids.length ? idxOf(ids[0]) : 0;
-      data.forEach((d, j) => { const s = P.sets[i0 + j]; if (s) Object.assign(s, d); else P.sets.push(blankSet(d)); });
+      data.forEach((d, j) => {
+        const s = P.sets[i0 + j]; if (!s) { P.sets.push(blankSet(d)); return; }
+        const { titles, ...rest } = d; Object.assign(s, rest);
+        if (Object.keys(titles).length) s.titles = Object.assign({}, s.titles, titles);
+      });
     } else P.sets.push(...data.map(d => blankSet(d)));
     structural(); toast(`${data.length}줄을 가져왔어요`);
   }
@@ -605,7 +653,7 @@
     }).join('') + `<div class="row"><button class="btn sm ghost" id="secReset">「${esc(profileById(P.profile).name)}」 기본값으로</button></div>`;
   }
   const secHost = $('#secEditors');
-  function secChanged(rerenderEditors) { renderProfiles(); if (rerenderEditors) renderSecEditors(); scheduleRender(); }
+  function secChanged(rerenderEditors) { renderProfiles(); if (rerenderEditors) renderSecEditors(); renderSetList(); renderBatch(); renderTsvMap(); scheduleRender(); }
   secHost.addEventListener('input', e => {
     const ed = e.target.closest('.sec-ed'); if (!ed || !e.target.dataset.s) return;
     const s = P.sections[ed.dataset.k], key = e.target.dataset.s;
@@ -756,7 +804,10 @@
   });
   $('#pages').addEventListener('dblclick', e => {
     const slot = e.target.closest('.slot[data-id]'); if (!slot) return;
-    const el = $(`.set-item[data-id="${slot.dataset.id}"] [data-f=title]`); if (el) { el.focus(); el.select(); }
+    const item = $(`.set-item[data-id="${slot.dataset.id}"]`); if (!item) return;
+    const piece = $(`[data-t="${slot.dataset.kind}"]`, item);
+    if (piece) { piece.closest('details').open = true; piece.focus(); piece.select(); return; }
+    const el = $('[data-f=title]', item); if (el) { el.focus(); el.select(); }
   });
   function setZoom(z) { UI.zoom = Math.max(0.25, Math.min(2, Math.round(z * 100) / 100)); updateScaler(); lsSet(LS.ui, { tab: UI.tab, zoom: UI.zoom, tplCat: UI.tplCat }); }
   $('#zoomIn').onclick = () => setZoom(UI.zoom + 0.1);

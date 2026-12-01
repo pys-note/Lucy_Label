@@ -3,7 +3,7 @@ window.FLS = window.FLS || {};
 (function (F) {
   'use strict';
 
-  F.VERSION = '1.4.0';
+  F.VERSION = '1.5.0';
   F.APP_NAME = '루시라벨';
 
   /* 라벨 내용 항목 */

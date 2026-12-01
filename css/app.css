@@ -153,6 +153,9 @@ input[type=range]{accent-color:var(--accent)}
 .set-item.open .si-num{color:var(--accent)}
 .si-dot{width:11px;height:11px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 0 0 2px #fff}
 .si-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:var(--ink)}
+.si-title{display:flex;align-items:center}
+.si-title .st{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.si-pc{flex:none}
 .si-title em{font-style:normal;color:var(--accent-ink);font-weight:700;margin-right:6px;background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:11.5px}
 .si-tools{display:flex;gap:2px;opacity:.4;transition:.15s}
 .set-item:hover .si-tools,.set-item.open .si-tools{opacity:1}
@@ -165,6 +168,19 @@ input[type=range]{accent-color:var(--accent)}
 .si-body label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);font-weight:700}
 .si-body label.full{grid-column:1/-1}
 .si-body textarea{min-height:42px;font-weight:700}
+.si-pc{font-style:normal;margin-left:6px;font-size:10px;font-weight:800;color:var(--pink-ink);background:var(--pink-soft);border-radius:5px;padding:1px 5px;vertical-align:1px}
+.si-pieces{grid-column:1/-1;background:var(--bg);border:1px dashed var(--accent-soft2);border-radius:10px;padding:0 8px}
+.si-pieces summary{cursor:pointer;list-style:none;padding:7px 0;font-size:11.5px;font-weight:800;color:var(--accent-ink);display:flex;align-items:center;gap:6px}
+.si-pieces summary::-webkit-details-marker{display:none}
+.si-pieces summary::before{content:'';width:10px;height:10px;background:var(--grad-deep);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.si-pieces summary small{color:var(--faint);font-weight:600;font-size:10.5px}
+.si-pieces[open]{padding-bottom:8px}
+.si-pieces .sp-row{display:grid!important;grid-template-columns:auto minmax(0,auto) minmax(0,1fr);align-items:center;gap:6px!important;margin-top:5px;font-size:11px!important}
+.si-pieces .sp-badge{font:800 9.5px/1 var(--ui);background:var(--grad-deep);color:#fff;border-radius:5px;padding:3px 5px}
+.si-pieces .sp-name{color:var(--ink2);font-weight:700;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.si-pieces textarea{min-height:30px;padding:5px 8px;font-weight:700;resize:vertical}
+.si-pieces textarea:not(:placeholder-shown){border-color:#F3BBD3;background:#FFFBFD}
+.batch-fields .bp{color:var(--accent-ink)!important;font-size:11px!important;padding-left:8px}
 .si-color{flex-direction:row!important;align-items:center;gap:7px!important;grid-column:1/-1;font-size:12px!important;color:var(--ink2)!important}
 .si-color input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 .si-color input[type=color]{width:36px;height:26px;padding:0;border:1px solid var(--line);border-radius:7px;background:none}
